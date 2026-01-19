@@ -1,0 +1,649 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Purchase Invoices" %}{% endblock %}
+
+{% block stylesheets %} {% endblock stylesheets %}
+
+{% block content %}
+
+{% block page_name2 %}{% trans "Purchase Invoices" %}{% endblock %}
+
+<!-- content -->
+<div class="row justify-content-center">
+  <div class="col-lg-10 col-md-12">
+    <div class="card shadow-sm border-0 mt-5">
+      <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between py-3">
+        <h2 class="mb-0" style="font-size:2rem; font-weight:600; color:#2d3748;">{% trans "Purchase Invoices" %}</h2>
+        <div class="d-flex gap-2">
+          <a href="{% url 'import_purchase_invoices_excel' %}" class="btn btn-success">
+            <i class="fas fa-file-excel"></i> {% trans "Import from Excel" %}
+          </a>
+        </div>
+      </div>
+      <div class="card-body">
+        <form action="/add_order_to_purchase" method="post" id="add-form" class="mb-4">
+          {% csrf_token %}
+          <div class="row g-3 align-items-end">
+            <div class="col-md-5 col-lg-4">
+              <label for="product_name" class="form-label">{%  trans "Product Name" %}</label>
+              <select id="results-box" class="form-select form-select-lg" name="product_name">
+                <option value="- Select Product -">{% trans "- Select Product -" %}</option>
+                {% for product in products %}
+                  <option>{{product.product_name}}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-3 col-lg-2">
+              <label for="quantity" class="form-label">{% trans "Quantity" %}</label>
+              <input class="form-control form-control-lg" type="number" name="quantity" id="quantity" min="1" placeholder="1">
+            </div>
+            <div class="col-md-3 col-lg-2">
+              <label for="search-input" class="form-label">{% trans "Search" %}</label>
+              <input id="search-input" class="form-control form-control-lg" type="search" placeholder="{% trans "Search" %}" aria-label="{% trans "Search" %}">
+            </div>
+            <div class="col-md-3 col-lg-2">
+              <label for="isbn-search-input" class="form-label">{% trans "ISBN" %}</label>
+              <input id="isbn-search-input" class="form-control form-control-lg" type="search" placeholder="{% trans "Type or scan ISBN" %}" aria-label="{% trans "Type or scan ISBN" %}" autocomplete="off">
+            </div>
+            <div class="col-md-2 col-lg-2 d-flex align-items-end">
+                <button class="btn btn-primary btn-lg" type="submit">{% trans "Add" %}</button>
+            </div>
+          </div>
+        </form>
+
+          <!-- JS will hijack the add-form submission to POST via AJAX so page doesn't refresh -->
+
+        <form action="/submet_purchase_order" method="post" class="mt-4">
+          {% csrf_token %}
+          <div class="row g-3 mb-3 align-items-center">
+            <div class="col-md-6">
+              <label class="form-label">{% trans "Supplier" %}</label>
+              <div class="input-group">
+                <input id="supplier-search" class="form-control" list="supplier-list" placeholder="{% trans "Type or select a supplier" %}" aria-label="{% trans "Supplier" %}" autocomplete="off">
+                <input type="hidden" name="supplier_id" id="supplier-id" value="">
+                <datalist id="supplier-list" style="max-height: 5px; overflow-y: auto;">
+                  {% for sup in suppliers %}
+                  <option data-id="{{ sup.id }}" value="{{ sup.name }}{% if sup.phone %} - {{ sup.phone }}{% endif %}"></option>
+                  {% endfor %}
+                </datalist>
+              </div>
+              <div class="form-text small text-muted">{% trans "Start typing to search suppliers" %}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="currency_id" class="form-label">{% trans "Currency" %}</label>
+              <select name="currency_id" id="currency_id" class="form-select">
+                <option value="">{% trans "- Select Currency -" %}</option>
+                {% for currency in currencies %}
+                  <option value="{{ currency.id }}">{{ currency.code }} - {{ currency.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <h4 class="mb-3" style="font-weight:500; color:#2d3748;">{% trans "Order Summary" %}</h4>
+          <div class="row g-3 align-items-center mb-3">
+            <div class="col-auto">
+              <label class="form-label mb-0">{% trans "Payment Method" %}</label>
+            </div>
+            <div class="col-auto">
+              <input type="radio" id="cash" name="invoice_pay_method" value="cash" checked>
+              <label for="cash" class="me-2">{% trans "Cash" %}</label>
+              <input type="radio" id="debts" name="invoice_pay_method" value="debts">
+              <label for="debts">{% trans "Debts" %}</label>
+            </div>
+
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+              <thead class="table-dark">
+                <tr>
+                  <th class="ps-3">{% trans "ID" %}</th>
+                  <th class="ps-3">{% trans "Product" %}</th>
+                  <th>{% trans "Quantity" %}</th>
+                  <th class="ps-3">{% trans "Purchase Price" %}</th>
+                  <th class="ps-3">{% trans "Total Price" %}</th>
+                  <th class="ps-3">{% trans "Action" %}</th>
+                </tr>
+              </thead>
+              <tbody id="purchase-cart-tbody">
+                {% for order in purchases_order %}
+                <tr data-product-id="{{order.product_id}}" data-total-price="{{order.total_price}}">
+                  <td class="ps-3">{{order.product_id}}</td>
+                  <td class="ps-3">{{order.product_name}}</td>
+                  <td>{{order.quantity}}</td>
+                  <td class="ps-3">{{order.purchase_price}}</td>
+                  <td class="ps-3">{{order.total_price}}</td>
+                  <td class="ps-3">
+                    <button type="button" class="btn btn-sm btn-danger delete-purchase-item" data-product-id="{{order.product_id}}">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                {% endfor %}
+                <tr class="table-secondary fw-bold">
+                  <td colspan="4" class="text-end">{% trans "Grand Total" %}</td>
+                  <td class="ps-3">{{ grand_total }}</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary btn-lg">{% trans "Submit order" %}</button>
+            <a href="/clear_purchases_list" class="btn btn-outline-secondary btn-lg">{% trans "Clear order" %}</a>
+          </div>
+          {% if messages %}
+            <ul class="messages mt-3">    
+              {% for message in messages %}    
+                {% if message.extra_tags == 'add_invoice' %}
+                  <p class="{% if message.tags %}{{ message.tags }}{% else %}success{% endif %}">{{ message }}</p>    
+                {% else %}
+                  <p class="{% if message.tags %}{{ message.tags }}{% else %}success{% endif %}">{{ message }}</p> 
+                {% endif %}
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+
+    <div class="card mt-5 shadow-sm border-0">
+      <div class="card-header bg-white py-3">
+        <h4 class="mb-0" style="font-weight:600; color:#2d3748;">{% trans "Recent Purchases Invoices" %}</h4>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>{% trans "Order No." %}</th>
+                <th>{% trans "Added by" %}</th>
+                <th>{% trans "Added at" %}</th>
+                <th>{% trans "Currency" %}</th>
+                <th>{% trans "Action" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for invoice in invoices %}
+              <tr>
+                <td><span class="fw-bold">{{invoice.id}}</span></td>
+                <td>{{invoice.employee.first_name}} {{invoice.employee.last_name}}</td>
+                <td>{{invoice.created_at}}</td>
+                <td>{{ invoice.currency.code|default:"-" }}</td>
+                <td>
+                  <a href="/view_purchase_invoice/{{invoice.id}}" class="btn btn-outline-primary btn-sm me-1">{% trans "View" %}</a>
+                  <a href="{% url 'purchase_return_create' invoice.id %}" class="btn btn-outline-danger btn-sm">{% trans "Return" %}</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if invoices_paginator.num_pages > 1 %}
+        <nav aria-label="Invoices pagination">
+          <ul class="pagination justify-content-center mt-3">
+            {% if invoices.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?invoices_page={{ invoices.previous_page_number }}" aria-label="Previous">&laquo;</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+            {% endif %}
+            {% for num in invoices.paginator.page_range %}
+              {% if invoices.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+              {% else %}
+                <li class="page-item"><a class="page-link" href="?invoices_page={{ num }}">{{ num }}</a></li>
+              {% endif %}
+            {% endfor %}
+            {% if invoices.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?invoices_page={{ invoices.next_page_number }}" aria-label="Next">&raquo;</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+            {% endif %}
+          </ul>
+        </nav>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+{% endblock content %}
+      <div class="card mb-4">
+        <div class="card-header pb-0">
+          <h6>{% trans "Recent Purchases Invoices" %}</h6>
+        </div>
+        <div class="card-body px-0 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            <table class="table align-items-center justify-content-center mb-0">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-secondary text-xs font-weight-bolder opacity-7 ps-2">{% trans "Order No." %}</th>
+                  
+                  <th class="text-uppercase text-secondary text-xs font-weight-bolder opacity-7 ps-2 ">{% trans "Added by" %}</th>
+                  <th class="text-uppercase text-secondary text-xs font-weight-bolder opacity-7 ps-2 ">{% trans "Added at" %}</th>
+                  <th class="text-uppercase text-secondary text-xs font-weight-bolder opacity-7 ps-2">{% trans "Action" %}</th>
+                  
+                  
+                </tr>
+              </thead>
+              <tbody>
+                {% for invoice in invoices %}
+                <tr>
+                  <td>
+                    <p class="text-sm mb-0 font-weight-bold mb-0"> {{invoice.id}} </p>
+                  </td>
+                  <td>
+                    <p class="text-sm mb-0 font-weight-bold mb-0"> {{invoice.employee.first_name}} {{invoice.employee.last_name}} </p>
+                  </td>
+                  <td>
+                    <span class="text-sm mb-0 font-weight-bold">{{invoice.created_at}}</span>
+                  </td>
+                  <td>
+                    <span class="text-sm  mb-0 font-weight-bold">
+                      <a href="/view_purchase_invoice/{{invoice.id}}">{% trans "View" %}</a>
+                      &nbsp;|&nbsp;
+                      <a href="{% url 'purchase_return_create' invoice.id %}" class="return-link" data-return-label="{% trans "Purchase" %} #{{ invoice.id }}">{% trans "Return" %}</a>
+                    </span>
+                  </td>
+                </tr>
+                {% endfor %}
+                <!-- <tr>
+                  <td>
+                    <div class="d-flex px-2">
+                      <div>
+                        <img src="../assets/img/small-logos/logo-invision.svg" class="avatar avatar-sm rounded-circle me-2" alt="invision">
+                      </div>
+                      <div class="my-auto">
+                        <h6 class="mb-0 text-sm">Invision</h6>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="text-sm font-weight-bold mb-0">$5,000</p>
+                  </td>
+                  <td>
+                    <span class="text-xs font-weight-bold">done</span>
+                  </td>
+                  <td class="align-middle text-center">
+                    <div class="d-flex align-items-center justify-content-center">
+                      <span class="me-2 text-xs font-weight-bold">20%</span>
+                      <div>
+                        <div class="progress">
+                          <div class="progress-bar bg-gradient-success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="align-middle">
+                    <button class="btn btn-link text-secondary mb-0" aria-haspopup="true" aria-expanded="false">
+                      <i class="fa fa-ellipsis-v text-xs"></i>
+                    </button>
+                  </td>
+                </tr>
+                
+                
+                
+
+                <tr>
+                  <td>
+                    <div class="d-flex px-2">
+                      <div>
+                        <img src="{#{% static 'img/small-logos/logo-xd.svg' %}#}" class="avatar avatar-sm rounded-circle me-2" alt="xd">
+                      </div>
+                      <div class="my-auto">
+                        <h6 class="mb-0 text-sm">Adobe XD</h6>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="text-sm font-weight-bold mb-0">$2,300</p>
+                  </td>
+                  <td>
+                    <span class="text-xs font-weight-bold">done</span>
+                  </td>
+                  <td class="align-middle text-center">
+                    <div class="d-flex align-items-center justify-content-center">
+                      <span class="me-2 text-xs font-weight-bold">100%</span>
+                      <div>
+                        <div class="progress">
+                          <div class="progress-bar bg-gradient-success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="align-middle">
+                    <button class="btn btn-link text-secondary mb-0" aria-haspopup="true" aria-expanded="false">
+                      <i class="fa fa-ellipsis-v text-xs"></i>
+                    </button>
+                  </td>
+                </tr> -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    <!-- pagination for invoices -->
+    {% if invoices_paginator.num_pages > 1 %}
+      <div class="col-12 d-flex justify-content-center">
+        <nav aria-label="Invoices pagination">
+          <ul class="pagination">
+            {% if invoices.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?invoices_page={{ invoices.previous_page_number }}" aria-label="Previous">&laquo;</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+            {% endif %}
+            {% for num in invoices.paginator.page_range %}
+              {% if invoices.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+              {% else %}
+                <li class="page-item"><a class="page-link" href="?invoices_page={{ num }}">{{ num }}</a></li>
+              {% endif %}
+            {% endfor %}
+            {% if invoices.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?invoices_page={{ invoices.next_page_number }}" aria-label="Next">&raquo;</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+    {% endif %}
+  <!-- end of content -->
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<script>
+// Handle delete purchase item
+document.addEventListener('DOMContentLoaded', function(){
+  const tbody = document.getElementById('purchase-cart-tbody');
+  if(!tbody) return;
+  
+  tbody.addEventListener('click', function(e){
+    const deleteBtn = e.target.closest('.delete-purchase-item');
+    if(!deleteBtn) return;
+    
+    e.preventDefault();
+    const productId = deleteBtn.dataset.productId;
+    
+    if(!productId){
+      alert('Error: product_id not found');
+      return;
+    }
+    
+    // Send AJAX DELETE request
+    fetch('/delete-product-from-purchase', {
+      method: 'POST',
+      headers: {
+        'X-CSRFToken': getCookie('csrftoken'),
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: new URLSearchParams({'product_id': productId})
+    })
+    .then(r => r.json())
+    .then(data => {
+      if(data.status === 'ok'){
+        // Rebuild cart table
+        if(Array.isArray(data.items)){
+          let html = '';
+          data.items.forEach(item => {
+            html += `
+              <tr data-product-id="${item.product_id}" data-total-price="${item.total_price}">
+                <td class="ps-3">${item.product_id}</td>
+                <td class="ps-3">${item.product_name}</td>
+                <td>${item.quantity}</td>
+                <td class="ps-3">${item.purchase_price}</td>
+                <td class="ps-3">${item.total_price}</td>
+                <td class="ps-3">
+                  <button type="button" class="btn btn-sm btn-danger delete-purchase-item" data-product-id="${item.product_id}">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>`;
+          });
+          html += `<tr class="table-secondary fw-bold">
+                    <td colspan="4" class="text-end">{% trans "Grand Total" %}</td>
+                    <td class="ps-3">${data.grand_total}</td>
+                    <td></td>
+                  </tr>`;
+          tbody.innerHTML = html;
+        }
+      } else {
+        alert(data.message || 'Error deleting product');
+      }
+    })
+    .catch(err => {
+      alert('Error: ' + err);
+    });
+  });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var isbnInput = document.getElementById('isbn-search-input');
+  if (isbnInput) {
+    isbnInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var isbn = isbnInput.value.trim();
+        if (!isbn) return;
+        fetch('/scan/add-to-purchase/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken'),
+          },
+          body: JSON.stringify({ isbn })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'ok') {
+            // Update purchase cart table dynamically
+            const tbody = document.getElementById('purchase-cart-tbody');
+            if (tbody && Array.isArray(data.items)) {
+              // Clear existing rows
+              tbody.innerHTML = '';
+              data.items.forEach(item => {
+                tbody.innerHTML += `
+                  <tr>
+                    <td class="ps-3">${item.product_id}</td>
+                    <td class="ps-3">${item.product_name}</td>
+                    <td>${item.quantity}</td>
+                    <td class="ps-3">${item.purchase_price}</td>
+                    <td class="ps-3">${item.total_price}</td>
+                    <td class="ps-3">
+                      <button type="button" class="btn btn-sm btn-danger delete-purchase-item" data-product-id="${item.product_id}">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              });
+              // Always render the Grand Total row at the end
+              tbody.innerHTML += `
+                <tr class="table-secondary fw-bold">
+                  <td colspan="4" class="text-end">Grand Total</td>
+                  <td class="ps-3">${data.grand_total}</td>
+                  <td></td>
+                </tr>
+              `;
+            }
+            isbnInput.value = '';
+          } else {
+            alert(data.message || "Product not found");
+          }
+        })
+        .catch(error => {
+          alert("Error adding product: " + error);
+        });
+      }
+    });
+  }
+});
+</script>
+<script>
+// Prevent form submission on Enter for search inputs
+document.addEventListener('DOMContentLoaded', function() {
+    const supplierSearch = document.getElementById('supplier-search');
+    const isbnInput = document.getElementById('isbn-search-input');
+    
+    if (supplierSearch) {
+        supplierSearch.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+    }
+    
+    if (isbnInput) {
+        isbnInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+    }
+});
+</script>
+<script>
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+</script>
+<script>
+// AJAX handler for add-product form so supplier selection is preserved
+document.addEventListener('DOMContentLoaded', function(){
+  const addForm = document.getElementById('add-form');
+  if(!addForm) return;
+  addForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const formData = new FormData(addForm);
+    // send as fetch POST (form-encoded)
+    fetch(addForm.action, {
+      method: 'POST',
+      headers: {
+        'X-CSRFToken': getCookie('csrftoken'),
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: formData
+    }).then(r => r.json()).then(data => {
+      if(data.status === 'ok'){
+        const tbody = document.getElementById('purchase-cart-tbody');
+        if (tbody && Array.isArray(data.items)) {
+          // rebuild rows
+          let html = '';
+          data.items.forEach(item => {
+            html += `
+              <tr>
+                <td class="ps-3">${item.product_id}</td>
+                <td class="ps-3">${item.product_name}</td>
+                <td>${item.quantity}</td>
+                <td class="ps-3">${item.purchase_price}</td>
+                <td class="ps-3">${item.total_price}</td>
+                <td class="ps-3">
+                  <button type="button" class="btn btn-sm btn-danger delete-purchase-item" data-product-id="${item.product_id}">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>`;
+          });
+          html += `\n<tr class="table-secondary fw-bold">\n<td colspan="4" class="text-end">{% trans "Grand Total" %}</td>\n<td class="ps-3">${data.grand_total}</td>\n<td></td>\n</tr>`;
+          tbody.innerHTML = html;
+        }
+        // clear quantity, keep selected supplier/product
+        const qty = document.getElementById('quantity'); if(qty) qty.value = '';
+      } else {
+        alert(data.message || 'Error adding product');
+      }
+    }).catch(err => {
+      alert('Error: ' + err);
+    });
+  });
+});
+</script>
+<script>
+// Sync datalist selection to hidden supplier_id input so form submits supplier id
+document.addEventListener('DOMContentLoaded', function(){
+  const search = document.getElementById('supplier-search');
+  const supplierId = document.getElementById('supplier-id');
+  const datalist = document.getElementById('supplier-list');
+  if(!search || !supplierId || !datalist) return;
+
+  // Build quick lookup from value -> id
+  const options = Array.from(datalist.options);
+  const valueToId = {};
+  options.forEach(opt => {
+    valueToId[opt.value] = opt.dataset.id;
+  });
+
+  function updateHidden(){
+    const v = search.value.trim();
+    if(!v){ supplierId.value = ''; return; }
+    // exact match first
+    if(valueToId[v]){
+      supplierId.value = valueToId[v];
+      return;
+    }
+    // try startsWith (case-insensitive)
+    const lower = v.toLowerCase();
+    const matched = options.filter(o => o.value.toLowerCase().startsWith(lower));
+    if(matched.length === 1){ supplierId.value = matched[0].dataset.id; return; }
+    // no unique match -> leave supplier_id blank
+    supplierId.value = '';
+  }
+
+  // update on input and on change (when user picks an option)
+  search.addEventListener('input', updateHidden);
+  search.addEventListener('change', updateHidden);
+});
+</script>
+{% endblock javascripts %}
+
+<script src="{% static 'js/isbn-scanner.js' %}"></script>
+<script>
+// Renderer for scanner updates on purchases page
+window.onScannerUpdate = function(payload){
+  const tbody = document.querySelector('table.table tbody');
+  if (!tbody) return;
+  const items = payload.items || [];
+  let rows = '';
+  items.forEach(function(it){
+    rows += '<tr>'+
+      '<td class="ps-3">'+it.product_id+'</td>'+
+      '<td class="ps-3">'+it.product_name+'</td>'+
+      '<td>'+it.quantity+'</td>'+
+      '<td class="ps-3">'+it.purchase_price+'</td>'+
+      '<td class="ps-3">'+it.total_price+'</td>'+
+      '</tr>';
+  });
+  rows += '<tr class="table-secondary fw-bold"><td colspan="4" class="text-end">Grand Total</td><td class="ps-3">'+payload.grand_total+'</td></tr>';
+  tbody.innerHTML = rows;
+};
+</script>
+
+
+
+
+
+

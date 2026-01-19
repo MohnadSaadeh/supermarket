@@ -1,0 +1,2094 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-18 20:09+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+# Removed malformed duplicate block
+#: .\my_app\forms.py:15 .\my_app\templates\edit_product.html:27
+#: .\my_app\templates\empty_products_report.html:21
+#: .\my_app\templates\products\import_excel.html:18
+#: .\my_app\templates\products\product_list.html:38
+#: .\my_app\templates\purchase_invoices.html:30
+#: .\my_app\templates\purchases\import_excel.html:18
+#: .\my_app\templates\sale_orders.html:25
+#: .\my_app\templates\stock_products_report.html:20 .\my_app\views.py:2103
+#: .\my_app\views.py:2158 .\my_app\views.py:2210 .\my_app\views.py:2442
+#: .\my_app\views.py:2602
+msgid "Product Name"
+msgstr "اسم المنتج"
+
+#: .\my_app\forms.py:16 .\my_app\templates\products\import_excel.html:25
+#: .\my_app\templates\products\product_list.html:42
+#: .\my_app\templates\purchase_invoices.html:47
+#: .\my_app\templates\sale_orders.html:42 .\my_app\views.py:2103
+msgid "ISBN"
+msgstr "ISBN"
+
+#: .\my_app\forms.py:17 .\my_app\templates\edit_product.html:33
+#: .\my_app\templates\empty_products_report.html:27
+#: .\my_app\templates\products\import_excel.html:19
+#: .\my_app\templates\products\product_list.html:39
+#: .\my_app\templates\purchase_invoices.html:39
+#: .\my_app\templates\purchase_invoices.html:93
+#: .\my_app\templates\purchases\import_excel.html:19
+#: .\my_app\templates\sale_orders.html:34
+#: .\my_app\templates\sale_orders.html:83
+#: .\my_app\templates\stock_products_report.html:26 .\my_app\views.py:2103
+#: .\my_app\views.py:2158 .\my_app\views.py:2210 .\my_app\views.py:2442
+msgid "Quantity"
+msgstr "الكمية"
+
+#: .\my_app\forms.py:18 .\my_app\templates\edit_product.html:39
+#: .\my_app\templates\products\import_excel.html:20 .\my_app\views.py:2103
+msgid "Purchasing Price"
+msgstr "سعر الشراء"
+
+#: .\my_app\forms.py:19 .\my_app\templates\empty_products_report.html:24
+#: .\my_app\templates\print_sale_invoice.html:52
+#: .\my_app\templates\products\import_excel.html:21
+#: .\my_app\templates\products\product_list.html:41
+#: .\my_app\templates\sale_orders.html:84
+#: .\my_app\templates\sales_products_report.html:41
+#: .\my_app\templates\stock_products_report.html:23 .\my_app\views.py:2103
+#: .\my_app\views.py:2158 .\my_app\views.py:2210 .\my_app\views.py:2602
+msgid "Sale Price"
+msgstr "سعر البيع"
+
+#: .\my_app\forms.py:20 .\my_app\templates\edit_product.html:50
+#: .\my_app\templates\empty_products_report.html:23
+#: .\my_app\templates\print_purchase_invoice.html:40
+#: .\my_app\templates\print_purchase_invoice.html:42
+#: .\my_app\templates\products\import_excel.html:29
+#: .\my_app\templates\products\product_list.html:49
+#: .\my_app\templates\purchase_invoices.html:62
+#: .\my_app\templates\purchase_invoices.html:64
+#: .\my_app\templates\sales_products_report.html:40
+#: .\my_app\templates\stock_products_report.html:22
+#: .\my_app\templates\supplier_detail.html:4
+#: .\my_app\templates\view_purchase_invoice.html:38
+#: .\my_app\templates\view_purchase_invoice.html:40 .\my_app\views.py:2103
+#: .\my_app\views.py:2158 .\my_app\views.py:2210 .\my_app\views.py:2602
+msgid "Supplier"
+msgstr "المورد"
+
+#: .\my_app\forms.py:21 .\my_app\templates\empty_products_report.html:25
+#: .\my_app\templates\products\import_excel.html:26
+#: .\my_app\templates\products\product_list.html:43
+#: .\my_app\templates\stock_products_report.html:24 .\my_app\views.py:2103
+#: .\my_app\views.py:2158 .\my_app\views.py:2210
+msgid "Publisher"
+msgstr "الناشر"
+
+#: .\my_app\forms.py:22 .\my_app\templates\empty_products_report.html:26
+#: .\my_app\templates\products\import_excel.html:27
+#: .\my_app\templates\products\product_list.html:44
+#: .\my_app\templates\sales_products_report.html:42
+#: .\my_app\templates\stock_products_report.html:25 .\my_app\views.py:2103
+#: .\my_app\views.py:2158 .\my_app\views.py:2210 .\my_app\views.py:2603
+msgid "Production Date"
+msgstr "تاريخ النشر"
+
+#: .\my_app\forms.py:23 .\my_app\templates\products\import_excel.html:22
+#: .\my_app\templates\products\product_list.html:45 .\my_app\views.py:2103
+msgid "Category"
+msgstr "التصنيف"
+
+#: .\my_app\forms.py:24 .\my_app\templates\empty_products_report.html:22
+#: .\my_app\templates\products\import_excel.html:28
+#: .\my_app\templates\products\product_list.html:46
+#: .\my_app\templates\sales_products_report.html:39
+#: .\my_app\templates\stock_products_report.html:21 .\my_app\views.py:2103
+#: .\my_app\views.py:2158 .\my_app\views.py:2210 .\my_app\views.py:2602
+msgid "Author"
+msgstr "المؤلف"
+
+#: .\my_app\forms.py:25 .\my_app\templates\edit_product.html:45
+msgid "Expiry Date"
+msgstr "تاريخ الانتهاء"
+
+#: .\my_app\forms.py:39
+msgid "Attribute Name"
+msgstr "اسم الخاصية"
+
+#: .\my_app\forms.py:40
+msgid "Value Type"
+msgstr "نوع البيانات"
+
+#: .\my_app\forms.py:41
+msgid "Attribute Value"
+msgstr "قيمة الخاصية"
+
+#: .\my_app\forms.py:44
+msgid "Enter the attribute name."
+msgstr "ادخل العنوان هنا"
+
+#: .\my_app\forms.py:45
+msgid "Select the value type."
+msgstr "نوع البيانات المدخلة"
+
+#: .\my_app\forms.py:46
+msgid "Enter the value for this attribute."
+msgstr "اخل القيمة الخاصة بعنوان الخاصية الاضافية"
+
+#: .\my_app\models.py:11 .\my_app\templates\purchase_invoices.html:82
+#: .\my_app\templates\purchases\purchase_return_form.html:28
+#: .\my_app\templates\sale_orders.html:72
+#: .\my_app\templates\sales\sale_return_form.html:28
+msgid "Cash"
+msgstr "نـقـد"
+
+#: .\my_app\models.py:12 .\my_app\templates\purchase_invoices.html:84
+#: .\my_app\templates\purchases\purchase_return_form.html:32
+#: .\my_app\templates\sale_orders.html:74
+#: .\my_app\templates\sales\sale_return_form.html:32
+msgid "Debts"
+msgstr "ذمــم"
+
+#: .\my_app\templates\about_us.html:5 .\my_app\templates\about_us.html:17
+#: .\my_app\templates\includes\footer.html:21
+#: .\my_app\templates\includes\navigation_landing.html:23
+msgid "About Us"
+msgstr "من نحن"
+
+#: .\my_app\templates\about_us.html:18
+msgid ""
+"Welcome to our comprehensive stock management system <span style=\"color: "
+"blueviolet;\"><b>StockSync</b></span>. In today's dynamic business "
+"landscape, efficient stock management is paramount for businesses of all "
+"sizes to optimize operations, minimize costs, and maximize profits. Our "
+"stock management system provides a robust solution for businesses to "
+"streamline inventory tracking, procurement, and sales processes."
+msgstr ""
+
+#: .\my_app\templates\about_us.html:19
+msgid ""
+"The primary purpose of our stock management system is to provide businesses "
+"with a centralized platform to effectively manage their inventory. Whether "
+"you're a small retail store or a large-scale manufacturer, our system "
+"empowers you to maintain accurate stock levels, track product movements, and "
+"make informed decisions to meet customer demand and drive business growth."
+msgstr ""
+
+#: .\my_app\templates\about_us.html:23
+msgid "Our Team"
+msgstr "فريقنا"
+
+#: .\my_app\templates\about_us.html:27
+msgid "Mohannad Saadeh"
+msgstr "مهند سعادة"
+
+#: .\my_app\templates\about_us.html:36
+#: .\my_app\templates\change_password.html:63
+#: .\my_app\templates\forget_password.html:56
+#: .\my_app\templates\reset_password.html:60 .\my_app\templates\sign-in.html:91
+msgid "The way to manage your stock, STOCKSYNC"
+msgstr "الطريقة لإدارة مخزونك، ستوك سينك"
+
+#: .\my_app\templates\about_us.html:37
+#: .\my_app\templates\change_password.html:64
+#: .\my_app\templates\forget_password.html:57
+#: .\my_app\templates\reset_password.html:61 .\my_app\templates\sign-in.html:92
+msgid "All the features you'll ever need to manage your business"
+msgstr "كل الميزات التي ستحتاجها لإدارة عملك"
+
+#: .\my_app\templates\change_password.html:4
+#: .\my_app\templates\change_password.html:26
+#: .\my_app\templates\change_password.html:40
+#: .\my_app\templates\includes\navigation_main.html:18
+msgid "Change Password"
+msgstr "تغيير كلمة المرور"
+
+#: .\my_app\templates\change_password.html:31
+msgid "Old Password"
+msgstr "كلمة المرور القديمة"
+
+#: .\my_app\templates\change_password.html:34
+#: .\my_app\templates\reset_password.html:31
+msgid "New Password"
+msgstr "كلمة المرور الجديدة"
+
+#: .\my_app\templates\change_password.html:37
+#: .\my_app\templates\reset_password.html:34
+msgid "Confirm New Password"
+msgstr "تأكيد كلمة المرور الجديدة"
+
+#: .\my_app\templates\change_password.html:53
+msgid "Back to Dashboard"
+msgstr "العودة الى لوحة التحكم"
+
+#: .\my_app\templates\company_profile.html:4
+#: .\my_app\templates\company_profile.html:8
+#: .\my_app\templates\company_profile.html:14
+#: .\my_app\templates\includes\aside.html:104
+msgid "Company Profile"
+msgstr "ملف تعريف الشركة"
+
+#: .\my_app\templates\company_profile.html:20
+msgid "Company Name"
+msgstr "اسم الشركة"
+
+#: .\my_app\templates\company_profile.html:24
+msgid "Registration Number"
+msgstr "رقم التسجيل"
+
+#: .\my_app\templates\company_profile.html:28
+msgid "Address (optional)"
+msgstr "العنوان (اختياري)"
+
+#: .\my_app\templates\company_profile.html:33
+msgid "Phone (optional)"
+msgstr "الهاتف (اختياري)"
+
+#: .\my_app\templates\company_profile.html:37
+msgid "Email (optional)"
+msgstr "البريد الالكتروني (اختياري)"
+
+#: .\my_app\templates\company_profile.html:43
+#: .\my_app\templates\customers_edit.html:35
+#: .\my_app\templates\layouts\base.html:100
+#: .\my_app\templates\products\product_confirm_delete.html:12
+#: .\my_app\templates\products\product_form.html:39
+#: .\my_app\templates\suppliers_edit.html:35
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: .\my_app\templates\company_profile.html:44
+msgid "Save Company Profile"
+msgstr "حفظ ملف تعريف الشركة"
+
+#: .\my_app\templates\customer_detail.html:4
+#: .\my_app\templates\print_sale_invoice.html:36
+#: .\my_app\templates\sale_orders.html:56
+#: .\my_app\templates\view_sale_order.html:22
+#: .\my_app\templates\view_sale_order.html:46
+msgid "Customer"
+msgstr "العميل"
+
+#: .\my_app\templates\customer_detail.html:16
+#: .\my_app\templates\customers.html:35
+#: .\my_app\templates\supplier_detail.html:16
+#: .\my_app\templates\suppliers.html:35
+#: .\my_app\templates\view_purchase_invoice.html:54
+#: .\my_app\templates\view_purchase_invoice.html:59
+#: .\my_app\templates\view_return_invoice.html:43
+#: .\my_app\templates\view_return_sale.html:37
+#: .\my_app\templates\view_sale_order.html:64
+#: .\my_app\templates\view_sale_order.html:69
+msgid "Phone:"
+msgstr "الهاتف:"
+
+#: .\my_app\templates\customer_detail.html:16
+#: .\my_app\templates\customers.html:36
+#: .\my_app\templates\supplier_detail.html:16
+#: .\my_app\templates\suppliers.html:36
+#: .\my_app\templates\view_purchase_invoice.html:55
+#: .\my_app\templates\view_purchase_invoice.html:60
+#: .\my_app\templates\view_return_invoice.html:44
+#: .\my_app\templates\view_return_sale.html:38
+#: .\my_app\templates\view_sale_order.html:65
+#: .\my_app\templates\view_sale_order.html:70
+msgid "Email:"
+msgstr "البريد الإلكتروني:"
+
+#: .\my_app\templates\customer_detail.html:19
+#: .\my_app\templates\customers_edit.html:3
+#: .\my_app\templates\customers_edit.html:7
+#: .\my_app\templates\customers_edit.html:13
+msgid "Edit Customer"
+msgstr "تعديل بيانات العميل"
+
+#: .\my_app\templates\customer_detail.html:20
+#: .\my_app\templates\supplier_detail.html:20
+msgid "Back to list"
+msgstr "الرجوع للقائمة"
+
+#: .\my_app\templates\customer_detail.html:24
+msgid "Sales Orders for this customer"
+msgstr "طلبات المبيعات لهذا العميل"
+
+#: .\my_app\templates\customer_detail.html:30
+#: .\my_app\templates\purchase_invoices.html:150
+#: .\my_app\templates\purchase_invoices.html:215
+#: .\my_app\templates\sale_orders.html:140
+msgid "Order No."
+msgstr "رقم الطلب"
+
+#: .\my_app\templates\customer_detail.html:31
+#: .\my_app\templates\purchase_invoices.html:151
+#: .\my_app\templates\purchase_invoices.html:217
+#: .\my_app\templates\return_purchases.html:149
+#: .\my_app\templates\return_sales.html:136
+#: .\my_app\templates\sale_orders.html:141
+#: .\my_app\templates\supplier_detail.html:31
+msgid "Added by"
+msgstr "أضيف بواسطة"
+
+#: .\my_app\templates\customer_detail.html:32
+#: .\my_app\templates\supplier_detail.html:32
+msgid "Date"
+msgstr "تاريخ"
+
+#: .\my_app\templates\customer_detail.html:33
+#: .\my_app\templates\print_purchase_invoice.html:62
+#: .\my_app\templates\print_return_invoice.html:44
+#: .\my_app\templates\print_return_sale.html:39
+#: .\my_app\templates\print_sale_invoice.html:53
+#: .\my_app\templates\purchases\purchase_return_detail.html:21
+#: .\my_app\templates\sales\sale_return_detail.html:20
+#: .\my_app\templates\view_purchase_invoice.html:78
+#: .\my_app\templates\view_return_invoice.html:61
+#: .\my_app\templates\view_return_sale.html:54
+#: .\my_app\templates\view_sale_order.html:88
+msgid "Total"
+msgstr "الإجمالي"
+
+#: .\my_app\templates\customer_detail.html:34
+#: .\my_app\templates\purchase_invoices.html:96
+#: .\my_app\templates\purchase_invoices.html:153
+#: .\my_app\templates\purchase_invoices.html:219
+#: .\my_app\templates\return_purchases.html:151
+#: .\my_app\templates\return_sales.html:138
+#: .\my_app\templates\sale_orders.html:86
+#: .\my_app\templates\sale_orders.html:143
+#: .\my_app\templates\supplier_detail.html:34
+msgid "Action"
+msgstr "إجراء"
+
+#: .\my_app\templates\customer_detail.html:45
+#: .\my_app\templates\purchase_invoices.html:163
+#: .\my_app\templates\purchase_invoices.html:238
+#: .\my_app\templates\return_purchases.html:161
+#: .\my_app\templates\return_sales.html:147
+#: .\my_app\templates\sale_orders.html:153
+#: .\my_app\templates\supplier_detail.html:45
+msgid "View"
+msgstr "عرض"
+
+#: .\my_app\templates\customer_detail.html:78
+msgid "No sales orders found for this customer."
+msgstr "لا توجد مبيعات لهذا العميل"
+
+#: .\my_app\templates\customers.html:3 .\my_app\templates\customers.html:7
+#: .\my_app\templates\customers.html:14
+#: .\my_app\templates\includes\aside.html:80
+msgid "Customers"
+msgstr "العملاء"
+
+#: .\my_app\templates\customers.html:15
+msgid "Manage your customers"
+msgstr "ادارة العملاء"
+
+#: .\my_app\templates\customers.html:19
+msgid "Search customers"
+msgstr "بحث عن عميل"
+
+#: .\my_app\templates\customers.html:19 .\my_app\templates\customers.html:20
+#: .\my_app\templates\products\product_list.html:30
+#: .\my_app\templates\purchase_invoices.html:43
+#: .\my_app\templates\purchase_invoices.html:44
+#: .\my_app\templates\sale_orders.html:38
+#: .\my_app\templates\sale_orders.html:39 .\my_app\templates\suppliers.html:19
+#: .\my_app\templates\suppliers.html:20
+msgid "Search"
+msgstr "بحث"
+
+#: .\my_app\templates\customers.html:23 .\my_app\templates\customers.html:98
+msgid "Add Customer"
+msgstr "اضافة عميل"
+
+#: .\my_app\templates\customers.html:37 .\my_app\templates\suppliers.html:37
+msgid "Contact Info:"
+msgstr "معلومات التواصل"
+
+#: .\my_app\templates\customers.html:37 .\my_app\templates\suppliers.html:37
+msgid "No contact info"
+msgstr "لا معلومات للتواصل"
+
+#: .\my_app\templates\customers.html:41
+#: .\my_app\templates\products\product_list.html:84
+#: .\my_app\templates\suppliers.html:41
+msgid "Edit"
+msgstr "تعديل"
+
+#: .\my_app\templates\customers.html:42
+msgid "Are you sure you want to delete this customer?"
+msgstr "هل انت متأكد من حذف العميل"
+
+#: .\my_app\templates\customers.html:44
+#: .\my_app\templates\products\product_list.html:85
+#: .\my_app\templates\suppliers.html:44
+msgid "Delete"
+msgstr "حذف"
+
+#: .\my_app\templates\customers.html:52
+msgid "No customers found."
+msgstr "لا يوجد عملاء"
+
+#: .\my_app\templates\customers.html:103
+#: .\my_app\templates\customers_edit.html:19
+#: .\my_app\templates\suppliers.html:103
+#: .\my_app\templates\suppliers_edit.html:19
+msgid "Name"
+msgstr "الاسم"
+
+#: .\my_app\templates\customers.html:107
+#: .\my_app\templates\customers_edit.html:23
+#: .\my_app\templates\suppliers.html:107
+#: .\my_app\templates\suppliers_edit.html:23
+msgid "Phone"
+msgstr "الهاتف:"
+
+#: .\my_app\templates\customers.html:111
+#: .\my_app\templates\customers_edit.html:27
+#: .\my_app\templates\forget_password.html:30
+#: .\my_app\templates\profile.html:90 .\my_app\templates\profile.html:137
+#: .\my_app\templates\sign-in.html:45 .\my_app\templates\sign-up.html:86
+#: .\my_app\templates\suppliers.html:111
+#: .\my_app\templates\suppliers_edit.html:27
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: .\my_app\templates\customers.html:115
+#: .\my_app\templates\customers_edit.html:31
+#: .\my_app\templates\suppliers.html:115
+#: .\my_app\templates\suppliers_edit.html:31
+msgid "Contact Info"
+msgstr "تفاصيل التواصل"
+
+#: .\my_app\templates\customers.html:120 .\my_app\templates\suppliers.html:120
+msgid "Close"
+msgstr "اغلاق"
+
+#: .\my_app\templates\customers.html:121
+msgid "Save Customer"
+msgstr "حفظ العميل"
+
+#: .\my_app\templates\customers_edit.html:36
+#: .\my_app\templates\edit_product.html:19
+#: .\my_app\templates\suppliers_edit.html:36
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+#: .\my_app\templates\edit_product.html:4
+#: .\my_app\templates\edit_product.html:10
+#: .\my_app\templates\edit_product.html:17
+msgid "Edit Product"
+msgstr "تعديل المنتج"
+
+#: .\my_app\templates\edit_product.html:23
+msgid "Product Information"
+msgstr "معلومات المنتج"
+
+#: .\my_app\templates\employee_reports.html:4
+msgid "Employee Reports"
+msgstr "تقارير الموظفين"
+
+#: .\my_app\templates\employee_reports.html:10
+#: .\my_app\templates\includes\aside.html:123
+msgid "Reports"
+msgstr "التقارير"
+
+#: .\my_app\templates\employee_reports.html:19
+msgid "Al Ard / Daily Report"
+msgstr "مكتبة الارض / التقرير اليومي"
+
+#: .\my_app\templates\employee_reports.html:20
+#: .\my_app\templates\print_purchase_invoice.html:44
+#: .\my_app\templates\print_return_invoice.html:34
+#: .\my_app\templates\print_return_sale.html:29
+#: .\my_app\templates\print_sale_invoice.html:43
+#: .\my_app\templates\view_purchase_invoice.html:18
+#: .\my_app\templates\view_purchase_invoice.html:42
+#: .\my_app\templates\view_purchase_invoice.html:65
+#: .\my_app\templates\view_return_invoice.html:17
+#: .\my_app\templates\view_return_invoice.html:34
+#: .\my_app\templates\view_return_invoice.html:48
+#: .\my_app\templates\view_return_sale.html:17
+#: .\my_app\templates\view_return_sale.html:30
+#: .\my_app\templates\view_return_sale.html:42
+#: .\my_app\templates\view_sale_order.html:20
+#: .\my_app\templates\view_sale_order.html:53
+#: .\my_app\templates\view_sale_order.html:75
+msgid "Date:"
+msgstr "تاريخ"
+
+#: .\my_app\templates\employee_reports.html:24
+#: .\my_app\templates\stock_products_report.html:4
+#: .\my_app\templates\stock_products_report.html:11
+msgid "Stock Products Report"
+msgstr "تقرير الموجودات"
+
+#: .\my_app\templates\employee_reports.html:29
+#: .\my_app\templates\empty_products_report.html:8
+#: .\my_app\templates\empty_products_report.html:16
+msgid "Empty Products Report"
+msgstr "تقرير النواقص"
+
+#: .\my_app\templates\employee_reports.html:34
+#: .\my_app\templates\sales_products_report.html:4
+#: .\my_app\templates\sales_products_report.html:9
+msgid "Sales Report"
+msgstr "تقرير المبيعات"
+
+#: .\my_app\templates\employee_reports.html:39
+msgid "Sort Report"
+msgstr "تقرير تصنيفات"
+
+#: .\my_app\templates\empty_products_report.html:10
+#: .\my_app\templates\sales_products_report.html:23
+#: .\my_app\templates\stock_products_report.html:13
+msgid "Download Excel"
+msgstr "تحميل ملف إكسل"
+
+#: .\my_app\templates\forget_password.html:4
+#: .\my_app\templates\forget_password.html:25
+msgid "Forget Password"
+msgstr "نسيت كلمة المرور"
+
+#: .\my_app\templates\forget_password.html:33
+msgid "Send Reset Link"
+msgstr "إرسال رابط إعادة التعيين"
+
+#: .\my_app\templates\forget_password.html:46
+#: .\my_app\templates\reset_password.html:50
+msgid "Back to Sign In"
+msgstr "العودة إلى صفحة تسجيل الدخول"
+
+#: .\my_app\templates\includes\aside.html:8
+msgid "Employee Dashboard"
+msgstr "لوحة تحكم الموظف"
+
+#: .\my_app\templates\includes\aside.html:23
+msgid "Dashboard / Manage"
+msgstr "لوحة التحكم / الإدارة"
+
+#: .\my_app\templates\includes\aside.html:31
+#: .\my_app\templates\sale_orders.html:5 .\my_app\templates\sale_orders.html:11
+#: .\my_app\templates\sale_orders.html:18
+msgid "Sales Orders"
+msgstr "سند مبيعات"
+
+#: .\my_app\templates\includes\aside.html:39
+#: .\my_app\templates\return_sales.html:4
+#: .\my_app\templates\return_sales.html:8
+msgid "Return Sales"
+msgstr "سند مردودات مبيعات"
+
+#: .\my_app\templates\includes\aside.html:47
+#: .\my_app\templates\purchase_invoices.html:5
+#: .\my_app\templates\purchase_invoices.html:11
+#: .\my_app\templates\purchase_invoices.html:18
+msgid "Purchase Invoices"
+msgstr "سند مشتريات"
+
+#: .\my_app\templates\includes\aside.html:55
+#: .\my_app\templates\return_purchases.html:4
+#: .\my_app\templates\return_purchases.html:8
+msgid "Return Purchases"
+msgstr "سند مردود مشتريات"
+
+#: .\my_app\templates\includes\aside.html:64
+#: .\my_app\templates\products\product_list.html:18
+msgid "Product List"
+msgstr "قائمة المنتجات"
+
+#: .\my_app\templates\includes\aside.html:72
+#: .\my_app\templates\suppliers.html:3 .\my_app\templates\suppliers.html:7
+#: .\my_app\templates\suppliers.html:14
+msgid "Suppliers"
+msgstr "الموردون"
+
+#: .\my_app\templates\includes\aside.html:97
+msgid "Company Settings"
+msgstr "إعدادات الشركة"
+
+#: .\my_app\templates\includes\aside.html:112 .\my_app\templates\profile.html:4
+#: .\my_app\templates\profile.html:10
+msgid "Employees"
+msgstr "الموظفون"
+
+#: .\my_app\templates\includes\aside.html:131
+#: .\my_app\templates\includes\navigation_main.html:24
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+#: .\my_app\templates\includes\fixed-plugin.html:9
+msgid "Argon Configurator"
+msgstr "مُهيئ أرجون"
+
+#: .\my_app\templates\includes\fixed-plugin.html:10
+msgid "See our dashboard options."
+msgstr "استعرض خيارات لوحة التحكم."
+
+#: .\my_app\templates\includes\fixed-plugin.html:23
+msgid "Sidebar Colors"
+msgstr "ألوان الشريط الجانبي"
+
+#: .\my_app\templates\includes\fixed-plugin.html:37
+msgid "Sidenav Type"
+msgstr "نوع الشريط الجانبي"
+
+#: .\my_app\templates\includes\fixed-plugin.html:38
+msgid "Choose between 2 different sidenav types."
+msgstr "اختر بين نوعين مختلفين من الأشرطة الجانبية."
+
+#: .\my_app\templates\includes\fixed-plugin.html:41
+msgid "White"
+msgstr "فاتح"
+
+#: .\my_app\templates\includes\fixed-plugin.html:42
+msgid "Dark"
+msgstr "داكن"
+
+#: .\my_app\templates\includes\fixed-plugin.html:44
+msgid "You can change the sidenav type just on desktop view."
+msgstr "يمكنك تغيير نوع الشريط الجانبي في عرض سطح المكتب فقط."
+
+#: .\my_app\templates\includes\fixed-plugin.html:47
+msgid "Navbar Fixed"
+msgstr "تثبيت شريط التنقل"
+
+#: .\my_app\templates\includes\fixed-plugin.html:54
+msgid "Light / Dark"
+msgstr "فاتح / داكن"
+
+#: .\my_app\templates\includes\fixed-plugin.html:59
+msgid "Free Download"
+msgstr "تحميل مجاني"
+
+#: .\my_app\templates\includes\fixed-plugin.html:60
+msgid "View documentation"
+msgstr "عرض التوثيق"
+
+#: .\my_app\templates\includes\footer.html:11
+msgid "made with"
+msgstr "صُنع بـ"
+
+#: .\my_app\templates\includes\footer.html:11
+msgid "by"
+msgstr "بواسطة"
+
+#: .\my_app\templates\includes\footer.html:12
+msgid "Member Mate"
+msgstr "ميمبر ميت"
+
+#: .\my_app\templates\includes\footer.html:18
+msgid "StockSync"
+msgstr "ستوك سينك"
+
+#: .\my_app\templates\includes\footer.html:24
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#: .\my_app\templates\includes\navigation_landing.html:30
+#: .\my_app\templates\index.html:11
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#: .\my_app\templates\includes\navigation_landing.html:48
+#: .\my_app\templates\sign-in.html:4 .\my_app\templates\sign-in.html:36
+#: .\my_app\templates\sign-in.html:55
+msgid "Sign In"
+msgstr "تسجيل الدخول"
+
+#: .\my_app\templates\includes\navigation_main.html:32
+msgid "العربية"
+msgstr "العربية"
+
+#: .\my_app\templates\includes\navigation_main.html:33
+msgid "English"
+msgstr "الإنجليزية"
+
+#: .\my_app\templates\includes\scripts.html:43
+msgid "this return form"
+msgstr "نموذج الإرجاع هذا"
+
+#: .\my_app\templates\includes\scripts.html:45
+msgid "Open return form for"
+msgstr "فتح نموذج الإرجاع لـ"
+
+#: .\my_app\templates\index.html:6
+msgid "Manager Dashboard"
+msgstr "تحكم الادارة"
+
+#: .\my_app\templates\index.html:20
+msgid "Today's Sales Orders"
+msgstr "طيبات البيع الوم"
+
+#: .\my_app\templates\index.html:45
+msgid "Today's Purchase Orders"
+msgstr "طلبا الشراء من الموردين اليوم"
+
+#: .\my_app\templates\index.html:70
+msgid "Out of stock products"
+msgstr "فارغ من المخرون"
+
+#: .\my_app\templates\index.html:96
+msgid "Near Expiry products"
+msgstr "شارف على الانتهاء"
+
+#: .\my_app\templates\index.html:120
+msgid "Sales overview"
+msgstr "نظرة عامة على المبيعات"
+
+#: .\my_app\templates\layouts\base.html:14
+msgid "AL Ard"
+msgstr "الأرض"
+
+#: .\my_app\templates\layouts\base.html:59
+msgid "Pages"
+msgstr "الصفحات"
+
+#: .\my_app\templates\layouts\base.html:93
+msgid "Confirm Return"
+msgstr "تأكيد الإرجاع"
+
+#: .\my_app\templates\layouts\base.html:97
+msgid "Are you sure you want to open the return form?"
+msgstr "هل أنت متأكد أنك تريد فتح نموذج الإرجاع؟"
+
+#: .\my_app\templates\layouts\base.html:101
+msgid "Open"
+msgstr "فتح"
+
+#: .\my_app\templates\layouts\blank.html:8
+msgid "Document"
+msgstr "مستند"
+
+#: .\my_app\templates\print_purchase_invoice.html:8
+#: .\my_app\templates\print_purchase_invoice.html:38
+#: .\my_app\templates\view_purchase_invoice.html:17
+#: .\my_app\templates\view_purchase_invoice.html:36
+msgid "Purchase Invoice"
+msgstr "فاتورة شراء"
+
+#: .\my_app\templates\print_purchase_invoice.html:42
+#: .\my_app\templates\print_sale_invoice.html:40
+#: .\my_app\templates\view_purchase_invoice.html:40
+#: .\my_app\templates\view_sale_order.html:26
+#: .\my_app\templates\view_sale_order.html:50
+msgid "(none)"
+msgstr "لا يوجد"
+
+#: .\my_app\templates\print_purchase_invoice.html:44
+#: .\my_app\templates\print_return_invoice.html:34
+#: .\my_app\templates\print_return_sale.html:29
+#: .\my_app\templates\print_sale_invoice.html:43
+#: .\my_app\templates\view_purchase_invoice.html:42
+#: .\my_app\templates\view_purchase_invoice.html:64
+#: .\my_app\templates\view_return_invoice.html:34
+#: .\my_app\templates\view_return_invoice.html:47
+#: .\my_app\templates\view_return_sale.html:30
+#: .\my_app\templates\view_return_sale.html:41
+#: .\my_app\templates\view_sale_order.html:53
+#: .\my_app\templates\view_sale_order.html:74
+msgid "Invoice No:"
+msgstr "رقم الفاتورة:"
+
+#: .\my_app\templates\print_purchase_invoice.html:49
+#: .\my_app\templates\view_purchase_invoice.html:53
+#: .\my_app\templates\view_sale_order.html:63
+msgid "Reg. No:"
+msgstr "رقم التسجيل:"
+
+#: .\my_app\templates\print_purchase_invoice.html:58
+#: .\my_app\templates\print_return_invoice.html:40
+#: .\my_app\templates\print_return_sale.html:35
+#: .\my_app\templates\print_sale_invoice.html:49
+msgid "#"
+msgstr "#"
+
+#: .\my_app\templates\print_purchase_invoice.html:59
+#: .\my_app\templates\print_return_invoice.html:41
+#: .\my_app\templates\print_return_sale.html:36
+#: .\my_app\templates\print_sale_invoice.html:50
+#: .\my_app\templates\purchase_invoices.html:92
+#: .\my_app\templates\purchases\purchase_return_detail.html:18
+#: .\my_app\templates\purchases\purchase_return_form.html:40
+#: .\my_app\templates\sale_orders.html:82
+#: .\my_app\templates\sales\sale_return_detail.html:17
+#: .\my_app\templates\sales\sale_return_form.html:40
+#: .\my_app\templates\sales_products_report.html:38
+#: .\my_app\templates\view_purchase_invoice.html:75
+#: .\my_app\templates\view_return_invoice.html:58
+#: .\my_app\templates\view_return_sale.html:51
+#: .\my_app\templates\view_sale_order.html:85
+msgid "Product"
+msgstr "المنتج"
+
+#: .\my_app\templates\print_purchase_invoice.html:60
+#: .\my_app\templates\print_return_invoice.html:42
+#: .\my_app\templates\print_return_sale.html:37
+#: .\my_app\templates\print_sale_invoice.html:51
+#: .\my_app\templates\view_purchase_invoice.html:76
+#: .\my_app\templates\view_return_invoice.html:59
+#: .\my_app\templates\view_return_sale.html:52
+#: .\my_app\templates\view_sale_order.html:86
+msgid "Qty"
+msgstr "الكمية"
+
+#: .\my_app\templates\print_purchase_invoice.html:61
+#: .\my_app\templates\print_return_invoice.html:43
+#: .\my_app\templates\print_return_sale.html:38
+#: .\my_app\templates\purchases\import_excel.html:20
+#: .\my_app\templates\purchases\purchase_return_detail.html:20
+#: .\my_app\templates\purchases\purchase_return_form.html:44
+#: .\my_app\templates\sales\sale_return_detail.html:19
+#: .\my_app\templates\sales\sale_return_form.html:44
+#: .\my_app\templates\view_purchase_invoice.html:77
+#: .\my_app\templates\view_return_invoice.html:60
+#: .\my_app\templates\view_return_sale.html:53
+#: .\my_app\templates\view_sale_order.html:87 .\my_app\views.py:2442
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#: .\my_app\templates\print_purchase_invoice.html:77
+#: .\my_app\templates\view_purchase_invoice.html:94
+msgid "No products for this purchase."
+msgstr "لا توجد منتجات لهذا الإرجاع."
+
+#: .\my_app\templates\print_purchase_invoice.html:83
+#: .\my_app\templates\print_return_invoice.html:65
+#: .\my_app\templates\print_return_sale.html:60
+#: .\my_app\templates\print_sale_invoice.html:74
+#: .\my_app\templates\purchase_invoices.html:115
+#: .\my_app\templates\purchase_invoices.html:404
+#: .\my_app\templates\purchase_invoices.html:559
+#: .\my_app\templates\sale_orders.html:105
+#: .\my_app\templates\sale_orders.html:246
+#: .\my_app\templates\supplier_detail.html:33
+#: .\my_app\templates\view_purchase_invoice.html:101
+#: .\my_app\templates\view_return_invoice.html:84
+#: .\my_app\templates\view_return_sale.html:75
+#: .\my_app\templates\view_sale_order.html:111 .\my_app\views.py:2630
+msgid "Grand Total"
+msgstr "الإجمالي الكلي"
+
+#: .\my_app\templates\print_purchase_invoice.html:92
+#: .\my_app\templates\print_return_invoice.html:74
+#: .\my_app\templates\print_return_sale.html:69
+#: .\my_app\templates\print_sale_invoice.html:83
+#: .\my_app\templates\view_purchase_invoice.html:115
+#: .\my_app\templates\view_return_invoice.html:98
+#: .\my_app\templates\view_return_sale.html:86
+#: .\my_app\templates\view_sale_order.html:125
+msgid "VAT / Tax No:"
+msgstr "رقم الضريبة / ضريبة القيمة المضافة:"
+
+#: .\my_app\templates\print_purchase_invoice.html:93
+#: .\my_app\templates\print_return_invoice.html:75
+#: .\my_app\templates\print_return_sale.html:70
+#: .\my_app\templates\print_sale_invoice.html:84
+#: .\my_app\templates\view_purchase_invoice.html:116
+#: .\my_app\templates\view_return_invoice.html:99
+#: .\my_app\templates\view_return_sale.html:87
+#: .\my_app\templates\view_sale_order.html:126
+msgid "Payment Terms:"
+msgstr "شروط الدفع:"
+
+#: .\my_app\templates\print_purchase_invoice.html:96
+#: .\my_app\templates\print_return_invoice.html:78
+#: .\my_app\templates\print_return_sale.html:73
+#: .\my_app\templates\print_sale_invoice.html:87
+#: .\my_app\templates\view_purchase_invoice.html:121
+#: .\my_app\templates\view_return_invoice.html:104
+#: .\my_app\templates\view_return_sale.html:92
+#: .\my_app\templates\view_sale_order.html:131
+msgid "Authorized Signature"
+msgstr "التوقيع المعتمد"
+
+#: .\my_app\templates\print_purchase_invoice.html:97
+#: .\my_app\templates\print_return_invoice.html:79
+#: .\my_app\templates\view_purchase_invoice.html:125
+#: .\my_app\templates\view_return_invoice.html:108
+msgid "Received by (Supplier)"
+msgstr "استلم بواسطة (العميل)"
+
+#: .\my_app\templates\print_return_invoice.html:8
+#: .\my_app\templates\view_return_invoice.html:16
+#: .\my_app\templates\view_return_sale.html:16
+msgid "Return Invoice"
+msgstr "فاتورة إرجاع"
+
+#: .\my_app\templates\print_return_invoice.html:33
+#: .\my_app\templates\view_return_invoice.html:33
+msgid "Returned Products Invoice"
+msgstr "فاتورة مرجعات مشتريات"
+
+#: .\my_app\templates\print_return_invoice.html:59
+#: .\my_app\templates\view_return_invoice.html:77
+msgid "No returned products recorded for this invoice."
+msgstr "لا توجد منتجات لهذا الإرجاع."
+
+#: .\my_app\templates\print_return_sale.html:9
+#: .\my_app\templates\print_return_sale.html:28
+#: .\my_app\templates\view_return_sale.html:29
+msgid "Sale Return Invoice"
+msgstr "فاتورة مردودات مبيعات"
+
+#: .\my_app\templates\print_return_sale.html:54
+#: .\my_app\templates\view_return_sale.html:69
+msgid "No products for this return."
+msgstr "لا توجد منتجات لهذا الإرجاع."
+
+#: .\my_app\templates\print_return_sale.html:74
+#: .\my_app\templates\print_sale_invoice.html:88
+#: .\my_app\templates\view_return_sale.html:96
+#: .\my_app\templates\view_sale_order.html:135
+msgid "Received by (Customer)"
+msgstr "استلم بواسطة (العميل)"
+
+#: .\my_app\templates\print_sale_invoice.html:8
+#: .\my_app\templates\print_sale_invoice.html:34
+#: .\my_app\templates\view_sale_order.html:19
+#: .\my_app\templates\view_sale_order.html:44
+msgid "Sales Invoice"
+msgstr "فاتورة مبيعات"
+
+#: .\my_app\templates\print_sale_invoice.html:68
+#: .\my_app\templates\view_sale_order.html:104
+msgid "No products for this sale."
+msgstr "لا توجد منتجات لهذا الإرجاع."
+
+#: .\my_app\templates\products\import_excel.html:4
+#: .\my_app\templates\products\import_excel.html:11
+msgid "Import Products from Excel"
+msgstr "استيراد المنتجات من Excel"
+
+#: .\my_app\templates\products\import_excel.html:15
+#: .\my_app\templates\purchases\import_excel.html:15
+msgid "Excel File Format Requirements:"
+msgstr "متطلبات تنسيق ملف إكسل:"
+
+#: .\my_app\templates\products\import_excel.html:16
+#: .\my_app\templates\purchases\import_excel.html:16
+msgid "Your Excel file should have the following columns in order:"
+msgstr "يجب أن يحتوي ملف Excel الخاص بك على الأعمدة التالية بالترتيب:"
+
+#: .\my_app\templates\products\import_excel.html:18
+#: .\my_app\templates\products\import_excel.html:20
+#: .\my_app\templates\purchases\import_excel.html:19
+#: .\my_app\templates\purchases\import_excel.html:20
+msgid "Required"
+msgstr "مطلوب"
+
+#: .\my_app\templates\products\import_excel.html:19
+msgid "Optional (default: 0)"
+msgstr "اختياري (الافتراضي: 0)"
+
+#: .\my_app\templates\products\import_excel.html:21
+#: .\my_app\templates\products\import_excel.html:22
+#: .\my_app\templates\products\import_excel.html:26
+#: .\my_app\templates\products\import_excel.html:28
+#: .\my_app\templates\products\import_excel.html:29
+msgid "Optional"
+msgstr "اختياري"
+
+#: .\my_app\templates\products\import_excel.html:25
+msgid "Required, must be unique"
+msgstr "مطلوب، ويجب أن يكون فريدًا"
+
+#: .\my_app\templates\products\import_excel.html:27
+msgid "Optional (various formats accepted: YYYY-MM-DD, YYYY, MM/DD/YYYY, etc.)"
+msgstr "اختياري (يتم قبول تنسيقات مختلفة: YYYY-MM-DD، YYYY، MM/DD/YYYY، إلخ.)"
+
+#: .\my_app\templates\products\import_excel.html:31
+#: .\my_app\templates\purchases\import_excel.html:25
+msgid "Note:"
+msgstr "ملحوظة:"
+
+#: .\my_app\templates\products\import_excel.html:31
+msgid "The first row should be headers and will be skipped during import."
+msgstr "يجب أن يكون الصف الأول عبارة عن عناوين وسيتم تخطيه أثناء الاستيراد."
+
+#: .\my_app\templates\products\import_excel.html:37
+#: .\my_app\templates\purchases\import_excel.html:31
+msgid "Select Excel File (.xlsx)"
+msgstr "حدد ملف إكسل (.xlsx)"
+
+#: .\my_app\templates\products\import_excel.html:39
+#: .\my_app\templates\purchases\import_excel.html:33
+msgid "Only .xlsx files are supported."
+msgstr ". فقط xlsx يتم دعم ملفات "
+
+#: .\my_app\templates\products\import_excel.html:40
+msgid ""
+"if error appears in any product, means that this product have not been "
+"imported."
+msgstr "إذا ظهر خطأ في أي منتج، فهذا يعني أن هذا المنتج لم يتم استيراده."
+
+#: .\my_app\templates\products\import_excel.html:45
+msgid "Import Products"
+msgstr "استيراد المنتجات"
+
+#: .\my_app\templates\products\import_excel.html:48
+msgid "Back to Products"
+msgstr "العودة الى قائمة المنتجات"
+
+#: .\my_app\templates\products\import_excel.html:54
+#: .\my_app\templates\products\import_excel.html:57
+#: .\my_app\templates\purchases\import_excel.html:52
+#: .\my_app\templates\purchases\import_excel.html:55
+msgid "Download Sample Excel File"
+msgstr "تحميل نموذج ملف إكسل"
+
+#: .\my_app\templates\products\import_excel.html:55
+#: .\my_app\templates\purchases\import_excel.html:53
+msgid ""
+"Click the button below to download a sample Excel file with the correct "
+"format:"
+msgstr ""
+"انقر على الزر أدناه لتنزيل ملف تجريبي , يحتوي على عينة البيانات الصحيحة"
+
+#: .\my_app\templates\products\product_confirm_delete.html:6
+msgid "Delete Product"
+msgstr "حذف المنتج"
+
+#: .\my_app\templates\products\product_confirm_delete.html:7
+msgid "Are you sure you want to delete the product"
+msgstr "هل انت متأكد من حذف المنتج"
+
+#: .\my_app\templates\products\product_confirm_delete.html:11
+msgid "Yes, delete"
+msgstr "نعم, حذف"
+
+#: .\my_app\templates\products\product_form.html:7
+msgid "Add / Define New Product"
+msgstr "إضافة / تعريف منتج جديد"
+
+#: .\my_app\templates\products\product_form.html:13
+msgid "Product Details"
+msgstr "تفاصيل المنتج"
+
+#: .\my_app\templates\products\product_form.html:21
+msgid "Product Attributes"
+msgstr "خصائص اضافية للمنتج"
+
+#: .\my_app\templates\products\product_form.html:32
+msgid "+ Add Attribute"
+msgstr "+ إضافة خاصية"
+
+#: .\my_app\templates\products\product_form.html:38
+msgid "Save Product"
+msgstr "حفظ المنتج"
+
+#: .\my_app\templates\products\product_list.html:5
+#: .\my_app\templates\products\product_list.html:12
+msgid "Products"
+msgstr "المنتجات"
+
+#: .\my_app\templates\products\product_list.html:13
+msgid "Add / View products"
+msgstr "إضافة / عرض المنتجات"
+
+#: .\my_app\templates\products\product_list.html:21
+#: .\my_app\templates\purchase_invoices.html:21
+msgid "Import from Excel"
+msgstr "استيراد من إكسل"
+
+#: .\my_app\templates\products\product_list.html:23
+msgid "+ Add / Define New Product"
+msgstr "+ إضافة / تعريف منتج جديد"
+
+#: .\my_app\templates\products\product_list.html:29
+msgid "Search by name"
+msgstr "بحث بالاسم"
+
+#: .\my_app\templates\products\product_list.html:29
+msgid "Search products"
+msgstr "بحث عن المنتجات"
+
+#: .\my_app\templates\products\product_list.html:40
+#: .\my_app\templates\purchase_invoices.html:94
+msgid "Purchase Price"
+msgstr "سعر الشراء"
+
+#: .\my_app\templates\products\product_list.html:52
+msgid "Attributes"
+msgstr "الخصائص"
+
+#: .\my_app\templates\products\product_list.html:53
+msgid "Actions"
+msgstr "إجراءات"
+
+#: .\my_app\templates\products\product_list.html:79
+msgid "No attributes"
+msgstr "لا توجد خصائص"
+
+#: .\my_app\templates\products\product_list.html:90
+msgid "No products yet"
+msgstr "لا يوجد منتجات بعد"
+
+#: .\my_app\templates\profile.html:25
+msgid "The SKELETONE of our stock"
+msgstr "الهيكل العام للمخزون"
+
+#: .\my_app\templates\profile.html:68
+msgid "Add New Employee"
+msgstr "الموظف"
+
+#: .\my_app\templates\profile.html:70
+#: .\my_app\templates\purchase_invoices.html:51
+#: .\my_app\templates\sale_orders.html:46
+msgid "Add"
+msgstr "اضافة"
+
+#: .\my_app\templates\profile.html:74 .\my_app\templates\sign-up.html:70
+msgid "Employee Information"
+msgstr "معلومات الموظف"
+
+# Removed malformed duplicate block
+#: .\my_app\templates\profile.html:78 .\my_app\templates\sign-up.html:74
+msgid "First Name"
+msgstr "الاسم الأول"
+
+#: .\my_app\templates\profile.html:84 .\my_app\templates\profile.html:136
+#: .\my_app\templates\sign-up.html:80
+msgid "Last Name"
+msgstr "اسم العائلة"
+
+#: .\my_app\templates\profile.html:96 .\my_app\templates\sign-up.html:92
+msgid "Date of birth"
+msgstr "تاريخ الميلاد"
+
+#: .\my_app\templates\profile.html:102 .\my_app\templates\sign-in.html:48
+#: .\my_app\templates\sign-up.html:98
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: .\my_app\templates\profile.html:108 .\my_app\templates\sign-up.html:104
+msgid "Confirm Password"
+msgstr "تأكيد كلمة المرور"
+
+#: .\my_app\templates\profile.html:131
+msgid "Employees List"
+msgstr "الموظفون"
+
+#: .\my_app\templates\profile.html:138
+msgid "Joined us at"
+msgstr "شارك معنا على"
+
+#: .\my_app\templates\purchase_invoices.html:32
+#: .\my_app\templates\sale_orders.html:27
+msgid "- Select Product -"
+msgstr "- اختر منتج -"
+
+#: .\my_app\templates\purchase_invoices.html:48
+#: .\my_app\templates\sale_orders.html:43
+msgid "Type or scan ISBN"
+msgstr "اكتب / امسح الباركود"
+
+#: .\my_app\templates\purchase_invoices.html:64
+msgid "Type or select a supplier"
+msgstr "اكتب او اضغط للاختيار"
+
+#: .\my_app\templates\purchase_invoices.html:72
+msgid "Start typing to search suppliers"
+msgstr "ابدأ الكتابة للبحث"
+
+#: .\my_app\templates\purchase_invoices.html:75
+#: .\my_app\templates\sale_orders.html:53
+msgid "Order Summary"
+msgstr "ملخص الطلب"
+
+#: .\my_app\templates\purchase_invoices.html:78
+#: .\my_app\templates\purchases\import_excel.html:23
+#: .\my_app\templates\purchases\purchase_return_form.html:25
+#: .\my_app\templates\sale_orders.html:68
+#: .\my_app\templates\sales\sale_return_form.html:25 .\my_app\views.py:2442
+msgid "Payment Method"
+msgstr "طريقة الدفع:"
+
+#: .\my_app\templates\purchase_invoices.html:91
+#: .\my_app\templates\sale_orders.html:81
+msgid "ID"
+msgstr "المعرف"
+
+#: .\my_app\templates\purchase_invoices.html:95
+#: .\my_app\templates\sale_orders.html:85
+msgid "Total Price"
+msgstr "السعر الإجمالي"
+
+#: .\my_app\templates\purchase_invoices.html:123
+#: .\my_app\templates\sale_orders.html:113
+msgid "Submit order"
+msgstr "إرسال الطلب"
+
+#: .\my_app\templates\purchase_invoices.html:124
+#: .\my_app\templates\sale_orders.html:114
+msgid "Clear order"
+msgstr "مسح الطلب"
+
+#: .\my_app\templates\purchase_invoices.html:143
+#: .\my_app\templates\purchase_invoices.html:208
+msgid "Recent Purchases Invoices"
+msgstr "أحدث فواتير المشتريات"
+
+#: .\my_app\templates\purchase_invoices.html:152
+#: .\my_app\templates\purchase_invoices.html:218
+#: .\my_app\templates\return_purchases.html:150
+#: .\my_app\templates\return_sales.html:137
+#: .\my_app\templates\sale_orders.html:142
+msgid "Added at"
+msgstr "أضيف في"
+
+#: .\my_app\templates\purchase_invoices.html:164
+#: .\my_app\templates\purchase_invoices.html:240
+#: .\my_app\templates\sale_orders.html:154
+#: .\my_app\templates\view_purchase_invoice.html:23
+msgid "Return"
+msgstr "إرجاع"
+
+#: .\my_app\templates\purchase_invoices.html:240
+#: .\my_app\templates\view_purchase_invoice.html:23
+msgid "Purchase"
+msgstr "شراء"
+
+#: .\my_app\templates\purchases\import_excel.html:4
+#: .\my_app\templates\purchases\import_excel.html:11
+msgid "Import Purchase Invoices from Excel"
+msgstr "استيراد المنتجات الشراء من Excel"
+
+#: .\my_app\templates\purchases\import_excel.html:18
+#: .\my_app\templates\purchases\import_excel.html:21
+msgid "Required (product must exist)"
+msgstr "مطلوب"
+
+# Removed malformed duplicate block
+#: .\my_app\templates\purchases\import_excel.html:21 .\my_app\views.py:2442
+msgid "Product ISBN"
+msgstr "ISBN"
+
+#: .\my_app\templates\purchases\import_excel.html:22 .\my_app\views.py:2442
+msgid "Supplier Name"
+msgstr "المورد"
+
+#: .\my_app\templates\purchases\import_excel.html:22
+msgid "Required (will be created if doesn't exist)"
+msgstr "مطلوب (سيتم إنشاؤه إذا لم يكن موجودًا)"
+
+#: .\my_app\templates\purchases\import_excel.html:23
+msgid "Optional (cash or debts, default: cash)"
+msgstr "اختياري (نقدي او ذمم)"
+
+#: .\my_app\templates\purchases\import_excel.html:25
+msgid ""
+"The first row should be headers and will be skipped during import. Multiple "
+"rows with the same supplier, employee, and payment method will be grouped "
+"into a single invoice."
+msgstr ""
+"يجب أن يحتوي الصف الأول على العناوين وسيتم تخطيه أثناء الاستيراد. سيتم تجميع "
+"الصفوف المتعددة التي تحتوي على نفس المورد والموظف وطريقة الدفع في فاتورة "
+"واحدة."
+
+#: .\my_app\templates\purchases\import_excel.html:34
+msgid "new Supplier will be defined if it not already defined."
+msgstr "سيتم انشاء المورد الجديد اذا لم يكم معرفا"
+
+#: .\my_app\templates\purchases\import_excel.html:35
+msgid "An invoice will be created for each supplier."
+msgstr "سيتم انشاء فاتورة لكل مورد"
+
+#: .\my_app\templates\purchases\import_excel.html:36
+msgid ""
+"The purchase price of the product will be updated according to the invoice."
+msgstr "سيتم تحديث سعر الشراء للمنتج حسب الفاتوره"
+
+#: .\my_app\templates\purchases\import_excel.html:43
+msgid "Import Purchase Invoices"
+msgstr "استيراد سند مشتريات"
+
+#: .\my_app\templates\purchases\import_excel.html:46
+msgid "Back to Purchases"
+msgstr "العودة الى قائمة المشتريات"
+
+#: .\my_app\templates\purchases\purchase_return_detail.html:10
+msgid "Purchase Return"
+msgstr "مرتجع شراء"
+
+#: .\my_app\templates\purchases\purchase_return_detail.html:13
+msgid "Original Purchase Invoice:"
+msgstr "فاتورة الشراء الأصلية:"
+
+#: .\my_app\templates\purchases\purchase_return_detail.html:19
+#: .\my_app\templates\sales\sale_return_detail.html:18
+msgid "Returned Quantity"
+msgstr "الكمية المُرتجعة"
+
+#: .\my_app\templates\purchases\purchase_return_detail.html:36
+#: .\my_app\templates\sales\sale_return_detail.html:35
+msgid "Total Returned"
+msgstr "إجمالي المرتجع"
+
+#: .\my_app\templates\purchases\purchase_return_form.html:9
+msgid "Return for Purchase"
+msgstr "إرجاع عن عملية شراء"
+
+#: .\my_app\templates\purchases\purchase_return_form.html:41
+msgid "Purchased Quantity"
+msgstr "الكمية المشتراة"
+
+#: .\my_app\templates\purchases\purchase_return_form.html:42
+#: .\my_app\templates\sales\sale_return_form.html:42
+msgid "Allowed to Return"
+msgstr "المسموح بإرجاعه"
+
+#: .\my_app\templates\purchases\purchase_return_form.html:43
+#: .\my_app\templates\sales\sale_return_form.html:43 .\my_app\views.py:2603
+msgid "Return Quantity"
+msgstr "كمية الإرجاع"
+
+#: .\my_app\templates\purchases\purchase_return_form.html:64
+#: .\my_app\templates\sales\sale_return_form.html:64
+msgid "Submit Return"
+msgstr "إرسال الإرجاع"
+
+#: .\my_app\templates\reset_password.html:4
+#: .\my_app\templates\reset_password.html:26
+#: .\my_app\templates\reset_password.html:37
+msgid "Reset Password"
+msgstr "إعادة تعيين كلمة المرور"
+
+#: .\my_app\templates\return_purchases.html:15
+#: .\my_app\templates\return_purchases.html:20
+msgid "Enter Purchase Invoice Number:"
+msgstr "ادخل رقم فاتورة الشراء"
+
+#: .\my_app\templates\return_purchases.html:23
+#: .\my_app\templates\return_sales.html:23
+msgid "Open Return"
+msgstr "إرجاع بيع"
+
+#: .\my_app\templates\return_purchases.html:26
+msgid "* This will Open The Purchase Invoice To Make Return Purchases "
+msgstr "* سيتم فتح الفاتوره لعمل : سند مردود مشتريات *"
+
+#: .\my_app\templates\return_purchases.html:141
+msgid "Recent Returned Invoices"
+msgstr "أحدث فواتير مرتجع مشتريات"
+
+#: .\my_app\templates\return_purchases.html:148
+#: .\my_app\templates\return_sales.html:135
+msgid "Return No."
+msgstr "إرجاع رقم"
+
+#: .\my_app\templates\return_sales.html:15
+#: .\my_app\templates\return_sales.html:20
+msgid "Enter Sale Invoice Number"
+msgstr "ادخل رقم فاتورة البيع"
+
+#: .\my_app\templates\return_sales.html:26
+msgid "* This will Open The Sale Invoice To Make Return Sales"
+msgstr "* سيتم فتح الفاتوره لعمل : سند مردودات مبيعات *"
+
+#: .\my_app\templates\return_sales.html:128
+msgid "Recent Sale Returns"
+msgstr "أحدث فواتير مرتجع مبيعات"
+
+#: .\my_app\templates\sale_orders.html:57
+msgid "Select or type customer"
+msgstr "حدد أو اكتب اسم العميل"
+
+#: .\my_app\templates\sale_orders.html:133
+msgid "Recent Sales Orders"
+msgstr "أحدث طلبات المبيعات"
+
+#: .\my_app\templates\sales\sale_return_detail.html:9
+msgid "Sale Return"
+msgstr "إرجاع بيع"
+
+#: .\my_app\templates\sales\sale_return_detail.html:12
+msgid "Original Sale Invoice:"
+msgstr "فاتورة البيع الأصلية:"
+
+#: .\my_app\templates\sales\sale_return_form.html:9
+msgid "Return for Sale"
+msgstr "إرجاع عن عملية بيع"
+
+#: .\my_app\templates\sales\sale_return_form.html:41
+#: .\my_app\templates\sales_products_report.html:43 .\my_app\views.py:2603
+msgid "Sold Quantity"
+msgstr "الكمية المباعة"
+
+#: .\my_app\templates\sales_products_report.html:12
+msgid "From Date"
+msgstr "من تاريخ"
+
+#: .\my_app\templates\sales_products_report.html:16
+msgid "To Date"
+msgstr "الى تاريخ"
+
+#: .\my_app\templates\sales_products_report.html:20
+msgid "Generate Report"
+msgstr "انشاء التقرير"
+
+#: .\my_app\templates\sales_products_report.html:44
+msgid "Returned"
+msgstr "مرجع"
+
+#: .\my_app\templates\sales_products_report.html:45
+msgid "Remain Sold"
+msgstr "المباع النهائي"
+
+#: .\my_app\templates\sales_products_report.html:46
+msgid "Income"
+msgstr "دخل مقبوض"
+
+#: .\my_app\templates\sales_products_report.html:66
+msgid "Totals"
+msgstr "الإجمالي"
+
+#: .\my_app\templates\sign-in.html:41
+msgid "Employee account"
+msgstr "حساب موظف"
+
+#: .\my_app\templates\sign-in.html:42
+msgid "Manager account"
+msgstr "حساب مدير"
+
+#: .\my_app\templates\sign-in.html:70
+msgid "You have successfully logged as Admin!"
+msgstr "تم تسجيل دخولك كمسؤول بنجاح!"
+
+#: .\my_app\templates\sign-in.html:77
+msgid "Don't have an account?"
+msgstr "ليس لديك حساب؟"
+
+#: .\my_app\templates\sign-in.html:78 .\my_app\templates\sign-up.html:4
+#: .\my_app\templates\sign-up.html:109
+msgid "Sign Up"
+msgstr "إنشاء حساب"
+
+#: .\my_app\templates\sign-in.html:81
+msgid "Forgot Password?"
+msgstr "هل نسيت كلمة السر؟"
+
+#: .\my_app\templates\sign-up.html:18
+msgid "Register with"
+msgstr "سجل بواسطة"
+
+#: .\my_app\templates\supplier_detail.html:8
+msgid "Supplier Details"
+msgstr "معلومات المورد"
+
+#: .\my_app\templates\supplier_detail.html:19
+#: .\my_app\templates\suppliers_edit.html:3
+#: .\my_app\templates\suppliers_edit.html:7
+#: .\my_app\templates\suppliers_edit.html:13
+msgid "Edit Supplier"
+msgstr "تعديل المورد"
+
+#: .\my_app\templates\supplier_detail.html:24
+msgid "Purchase Invoices from this supplier"
+msgstr "سندات المشتريات من هذا المورد"
+
+#: .\my_app\templates\supplier_detail.html:30
+msgid "Invoice No."
+msgstr "رقم الفاتورة:"
+
+#: .\my_app\templates\supplier_detail.html:78
+msgid "No purchase invoices found for this supplier."
+msgstr "لا توجد مشتريات من هذا المورد"
+
+#: .\my_app\templates\suppliers.html:15
+msgid "Manage your suppliers"
+msgstr "ادارة الموردين"
+
+#: .\my_app\templates\suppliers.html:19
+msgid "Search suppliers"
+msgstr "بحث عن المورد"
+
+#: .\my_app\templates\suppliers.html:23 .\my_app\templates\suppliers.html:98
+msgid "Add Supplier"
+msgstr "اضافة المورد"
+
+#: .\my_app\templates\suppliers.html:42
+msgid "Are you sure you want to delete this supplier?"
+msgstr "هل انت متأكد من حذف المنتج"
+
+#: .\my_app\templates\suppliers.html:52
+msgid "No suppliers found."
+msgstr "لا يوجد موردين"
+
+#: .\my_app\templates\suppliers.html:121
+msgid "Save Supplier"
+msgstr "حفظ المورد"
+
+#: .\my_app\templates\view_purchase_invoice.html:6
+#: .\my_app\templates\view_purchase_invoice.html:10
+msgid "View Purchase Invoice"
+msgstr "عرض فاتورة شراء"
+
+#: .\my_app\templates\view_purchase_invoice.html:18
+#: .\my_app\templates\view_return_invoice.html:17
+#: .\my_app\templates\view_return_invoice.html:35
+#: .\my_app\templates\view_return_sale.html:17
+#: .\my_app\templates\view_return_sale.html:31
+#: .\my_app\templates\view_sale_order.html:20
+#: .\my_app\templates\view_sale_order.html:54
+msgid "Added by:"
+msgstr "أضيف بواسطة:"
+
+#: .\my_app\templates\view_purchase_invoice.html:21
+#: .\my_app\templates\view_return_invoice.html:20
+#: .\my_app\templates\view_return_sale.html:20
+#: .\my_app\templates\view_sale_order.html:31
+msgid "Print Invoice"
+msgstr "طباعة فاتورة"
+
+#: .\my_app\templates\view_purchase_invoice.html:52
+#: .\my_app\templates\view_purchase_invoice.html:58
+#: .\my_app\templates\view_return_invoice.html:42
+#: .\my_app\templates\view_return_sale.html:36
+#: .\my_app\templates\view_sale_order.html:62
+#: .\my_app\templates\view_sale_order.html:68
+msgid "Address:"
+msgstr "العنوان:"
+
+#: .\my_app\templates\view_purchase_invoice.html:57
+#: .\my_app\templates\view_return_invoice.html:41
+#: .\my_app\templates\view_return_sale.html:35
+#: .\my_app\templates\view_sale_order.html:67
+msgid "الأرض للنشر والتوزيع"
+msgstr "الأرض للنشر والتوزيع"
+
+#: .\my_app\templates\view_purchase_invoice.html:58
+#: .\my_app\templates\view_return_invoice.html:42
+#: .\my_app\templates\view_return_sale.html:36
+#: .\my_app\templates\view_sale_order.html:68
+msgid "البالوع , رام الله , فلسطين"
+msgstr "البالوع , رام الله , فلسطين"
+
+#: .\my_app\templates\view_purchase_invoice.html:66
+#: .\my_app\templates\view_return_invoice.html:49
+#: .\my_app\templates\view_return_sale.html:43
+#: .\my_app\templates\view_sale_order.html:76
+msgid "Issued by:"
+msgstr "صادرة بواسطة:"
+
+#: .\my_app\templates\view_purchase_invoice.html:109
+msgid ""
+"This purchase invoice documents products purchased. Keep this invoice for "
+"your records."
+msgstr "تُوثِّق فاتورة الشراء هذه المنتجات المشتراة. احتفظ بها لسجلاتك."
+
+#: .\my_app\templates\view_purchase_invoice.html:160
+#: .\my_app\templates\view_return_invoice.html:143
+msgid "Printable content not found"
+msgstr "محتوى الطباعة غير موجود"
+
+#: .\my_app\templates\view_purchase_invoice.html:192
+#: .\my_app\templates\view_return_invoice.html:175
+msgid "Please allow popups for this site to print the invoice."
+msgstr "يرجى السماح بالنوافذ المنبثقة لهذا الموقع لطباعة الفاتورة."
+
+#: .\my_app\templates\view_return_invoice.html:5
+#: .\my_app\templates\view_return_invoice.html:9
+msgid "View Return Invoice"
+msgstr "عرض فاتورة الارجاع"
+
+#: .\my_app\templates\view_return_invoice.html:92
+msgid ""
+"This returned products invoice documents products returned to supplier. Keep "
+"this invoice for your records."
+msgstr "هذه الفاتورة تُوثّق المنتجات المُعادة للعميل. احتفظ بها لسجلاتك"
+
+#: .\my_app\templates\view_return_sale.html:5
+#: .\my_app\templates\view_return_sale.html:9
+msgid "View Sale Return"
+msgstr "إرجاع بيع عرض"
+
+#: .\my_app\templates\view_return_sale.html:82
+msgid ""
+"This returned products invoice documents products returned to customer. Keep "
+"this invoice for your records."
+msgstr "هذه الفاتورة تُوثّق المنتجات المُعادة للعميل. احتفظ بها لسجلاتك"
+
+#: .\my_app\templates\view_sale_order.html:5
+#: .\my_app\templates\view_sale_order.html:9
+msgid "View Sale Invoice"
+msgstr "عرض فاتورة بيع"
+
+#: .\my_app\templates\view_sale_order.html:15
+msgid "Products in invoice:"
+msgstr "المنتجات في الفاتورة:"
+
+#: .\my_app\templates\view_sale_order.html:119
+msgid ""
+"This sales invoice documents products sold. Keep this invoice for your "
+"records."
+msgstr "تُوثِّق فاتورة المبيعات هذه المنتجات المباعة. احتفظ بها لسجلاتك"
+
+#: .\my_app\validations.py:15 .\my_app\validations.py:44
+msgid "First name should be at least 2 characters"
+msgstr "يجب أن يتكون الاسم الأول من حرفين على الأقل"
+
+#: .\my_app\validations.py:17 .\my_app\validations.py:46
+msgid "Last name should be at least 2 characters"
+msgstr "يجب أن يتكون اسم العائلة من حرفين على الأقل"
+
+#: .\my_app\validations.py:19 .\my_app\validations.py:34
+#: .\my_app\validations.py:48 .\my_app\validations.py:61
+msgid "Invalid email address!"
+msgstr "عنوان البريد الإلكتروني غير صالح!"
+
+#: .\my_app\validations.py:21
+msgid "Please enter a date"
+msgstr "يرجى إدخال تاريخ"
+
+#: .\my_app\validations.py:23
+msgid "Date should be in the past"
+msgstr "يجب أن يكون التاريخ في الماضي"
+
+#: .\my_app\validations.py:25 .\my_app\validations.py:36
+#: .\my_app\validations.py:52 .\my_app\validations.py:63
+msgid "Password should be at least 8 characters"
+msgstr "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
+
+#: .\my_app\validations.py:27 .\my_app\validations.py:54 .\my_app\views.py:380
+msgid "Passwords do not match"
+msgstr "كلمات المرور غير متطابقة"
+
+#: .\my_app\validations.py:50
+msgid "Phone number should be at least 10 characters"
+msgstr "يجب أن 10 ارقام "
+
+#: .\my_app\validations.py:70
+msgid "Product name should be at least 2 characters"
+msgstr "يجب أن يتكون الاسم المنتج من حرفين على الأقل"
+
+#: .\my_app\validations.py:72 .\my_app\validations.py:93
+msgid "Please enter a quantity"
+msgstr "يرجى إدخال الكمية"
+
+#: .\my_app\validations.py:76
+msgid "Please enter a purchasing price"
+msgstr "يرجى إدخال سعر الشراء"
+
+#: .\my_app\validations.py:78
+msgid "Please enter a product name"
+msgstr "يرجى إدخال اسم المنتج"
+
+#: .\my_app\validations.py:84
+msgid "Please enter a supplier"
+msgstr "يرجى إدخال المزود او الناشر"
+
+#: .\my_app\validations.py:91
+msgid "Choose a Product Please"
+msgstr "قم باختيار منتج من فضلك"
+
+#: .\my_app\validations.py:109
+msgid "⚠️ Product not found."
+msgstr "المنتج غير موجود"
+
+#: .\my_app\validations.py:115
+msgid "⚠️ Quantity must be a number."
+msgstr "الكمية يجب ان تكون رقم"
+
+#: .\my_app\validations.py:119
+msgid "⚠️ Quantity must be greater than zero."
+msgstr "الكمية يجب ان تكون اكبر من صفر"
+
+#: .\my_app\validations.py:121
+msgid "⚠️ Out of stock."
+msgstr "إنتهى من المخزن"
+
+#: .\my_app\views.py:26
+msgid "Invalid method"
+msgstr "طريقة غير صالحة"
+
+#: .\my_app\views.py:39
+msgid "No ISBN provided"
+msgstr "No ISBN"
+
+#: .\my_app\views.py:44 .\my_app\views.py:782 .\my_app\views.py:1224
+msgid "Product not found"
+msgstr "المنتج غير موجود"
+
+#: .\my_app\views.py:48 .\my_app\views.py:791 .\my_app\views.py:863
+#, python-format
+msgid "Cannot sell \"%(product)s\": out of stock."
+msgstr "لا يمكن بيع \"%(product)s\": فارغ من المخزون."
+
+#: .\my_app\views.py:55 .\my_app\views.py:64 .\my_app\views.py:871
+#: .\my_app\views.py:880
+#, python-format
+msgid "Cannot sell more than available stock for \"%(product)s\"."
+msgstr "لا يمكن بيع أكثر من المخزون المتاح\"%(product)s\"."
+
+#: .\my_app\views.py:223 .\my_app\views.py:247
+msgid "Incorrect Password"
+msgstr "كلمة مرور غير صحيحه"
+
+#: .\my_app\views.py:226 .\my_app\views.py:250
+msgid "Email is incorrect"
+msgstr "الايميل غير صحيح"
+
+#: .\my_app\views.py:275 .\my_app\views.py:376
+msgid "All fields are required"
+msgstr "جميع الحقول مطلوبة"
+
+#: .\my_app\views.py:279
+msgid "New passwords do not match"
+msgstr "كلمات المرور غير متطابقة"
+
+#: .\my_app\views.py:284 .\my_app\views.py:384
+msgid "Password must be at least 8 characters"
+msgstr "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
+
+#: .\my_app\views.py:290 .\my_app\views.py:307
+msgid "Incorrect old password"
+msgstr "كلمة مرور قديمة غير صحيحة"
+
+#: .\my_app\views.py:314
+msgid "Password changed successfully"
+msgstr "تم تغيير كلمة المرور بنجاح"
+
+#: .\my_app\views.py:323
+msgid "Email is required"
+msgstr "البريد الإلكتروني مطلوب"
+
+#: .\my_app\views.py:331
+msgid "Email not found"
+msgstr "لم يتم العثور على البريد الإلكتروني"
+
+#: .\my_app\views.py:350
+msgid "Password Reset Request"
+msgstr "طلب إعادة تعيين كلمة المرور"
+
+#: .\my_app\views.py:351
+msgid "Click the link to reset your password: "
+msgstr "  انقر على الرابط لإعادة تعيين كلمة المرور الخاصة بك:   "
+
+#: .\my_app\views.py:356
+msgid "Reset link sent to your email"
+msgstr "تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني"
+
+#: .\my_app\views.py:358
+#, python-format
+msgid "Failed to send email: %(error)s"
+msgstr "فشل إرسال البريد الإلكتروني: %(error)s"
+
+#: .\my_app\views.py:368
+msgid "Invalid or expired token"
+msgstr "رمز غير صالح أو منتهي الصلاحية"
+
+#: .\my_app\views.py:402
+msgid "Password reset successfully"
+msgstr "تمت إعادة تعيين كلمة المرور بنجاح"
+
+#: .\my_app\views.py:447
+msgid "Successfully added an employee!"
+msgstr "تم ادخال موظف بنجاح"
+
+#: .\my_app\views.py:482
+msgid "Successfully added a product!"
+msgstr "تم ادخال منتج بنجاح"
+
+#: .\my_app\views.py:567 .\my_app\views.py:594
+msgid "Supplier name is required."
+msgstr "اسم المورد مطلوب"
+
+#: .\my_app\views.py:572
+msgid "Successfully added supplier."
+msgstr "تم ادخال موظف بنجاح"
+
+#: .\my_app\views.py:574
+#, python-format
+msgid "Failed to add supplier: %(err)s"
+msgstr "فشل إضافة المورد: %(err)s"
+
+#: .\my_app\views.py:584 .\my_app\views.py:622 .\my_app\views.py:635
+msgid "Supplier not found."
+msgstr "المورد غير موجود"
+
+#: .\my_app\views.py:602
+msgid "Supplier updated."
+msgstr "تحديث معلومات المورد"
+
+#: .\my_app\views.py:620
+msgid "Supplier deleted."
+msgstr "تم حذف المورد"
+
+#: .\my_app\views.py:624
+#, python-format
+msgid "Failed to delete supplier: %(err)s"
+msgstr "فشل حذف المورد: %(err)s"
+
+#: .\my_app\views.py:687
+msgid "Customer name is required."
+msgstr "اسم العميل مطلوب"
+
+#: .\my_app\views.py:692
+msgid "Successfully added customer."
+msgstr "تم ادخال العميل بنجاح"
+
+#: .\my_app\views.py:694
+#, python-format
+msgid "Failed to add customer: %(err)s"
+msgstr "فشل إضافة العميل: %(err)s"
+
+#: .\my_app\views.py:703 .\my_app\views.py:736
+msgid "Customer not found."
+msgstr "العميل غير موجود"
+
+#: .\my_app\views.py:712
+msgid "Customer updated successfully."
+msgstr "تم تعديل العميل بنجاح"
+
+#: .\my_app\views.py:726
+msgid "Customer deleted successfully."
+msgstr "تم حذف العميل بنجاح"
+
+#: .\my_app\views.py:728
+msgid "Failed to delete customer."
+msgstr "فشل حذف العميل"
+
+#: .\my_app\views.py:766 .\my_app\views.py:1208
+msgid "Invalid payload"
+msgstr "Invalid payload!"
+
+#: .\my_app\views.py:773 .\my_app\views.py:1215
+msgid "Product name and positive quantity are required."
+msgstr "المنتج والكمية مطلوبان !"
+
+#: .\my_app\views.py:807
+#, python-format
+msgid ""
+"Cannot sell more than available stock for \"%(product)s\". Available: "
+"%(available)d, requested total: %(total)d"
+msgstr ""
+"لا يمكن بيع كمية أكبر من المخزون المتاح للمنتج \"%(product)s\". المتاح: "
+"%(available)d، الكمية المطلوبة الإجمالية: %(total)d"
+
+#: .\my_app\views.py:901
+msgid "Please add at least one product to sale!"
+msgstr "ادخل منتج واحد على الاقل للبيع"
+
+#: .\my_app\views.py:935
+msgid "Successfully Sold!"
+msgstr "تم البيع"
+
+#: .\my_app\views.py:1009 .\my_app\views.py:1108
+msgid "Please sign in to create a return."
+msgstr "يرجى تسجيل الدخول لإنشاء طلب إرجاع."
+
+#: .\my_app\views.py:1015
+msgid "Sale order not found."
+msgstr "سند البيع غير موجود"
+
+#: .\my_app\views.py:1044 .\my_app\views.py:1141
+#, python-format
+msgid ""
+"Cannot return %(qty)d of %(product)s; only %(allowed)d available to return."
+msgstr "لا يمكن ارجاع %(qty)d من %(product)s; فقط %(allowed)d متوفر للارجاع."
+
+#: .\my_app\views.py:1049 .\my_app\views.py:1146
+msgid "Please enter at least one quantity to return."
+msgstr "ادخل كمية للارجاع"
+
+#: .\my_app\views.py:1077
+msgid "Sale return recorded."
+msgstr "تسجيل إرجاع مبيعات"
+
+#: .\my_app\views.py:1092
+msgid "Sale return not found."
+msgstr "سند الإرجاع غير موجود"
+
+#: .\my_app\views.py:1114
+msgid "Purchase not found."
+msgstr "سند الشراء غير موجود"
+
+#: .\my_app\views.py:1169
+msgid "Purchase return recorded."
+msgstr "تسجيل مرتجع شراء"
+
+#: .\my_app\views.py:1184
+msgid "Return not found."
+msgstr "إرجاع غير موجود"
+
+#: .\my_app\views.py:1315
+msgid "Please add at least one product to purchase!"
+msgstr "ادخل منتج على الاقل للشراء"
+
+#: .\my_app\views.py:1345
+msgid "Purchased Successfully!"
+msgstr "تم الشراء بنجاح"
+
+#: .\my_app\views.py:1353 .\my_app\views.py:1446
+msgid "already empty!"
+msgstr "فارخ مسبقا"
+
+#: .\my_app\views.py:1410
+msgid "Please add at least one product to return!"
+msgstr "ادخل منتج للارجاع"
+
+#: .\my_app\views.py:1440
+msgid "Return Recorded Successfully!"
+msgstr "تم لارجاع بنجاح"
+
+#: .\my_app\views.py:1693
+msgid "Company name is required."
+msgstr "اسم الشركة مطلوب."
+
+#: .\my_app\views.py:1704
+msgid "Company profile saved."
+msgstr "تم حفظ ملف تعريف الشركة."
+
+#: .\my_app\views.py:1706
+#, python-format
+msgid "Failed to save company profile: %(err)s"
+msgstr "فشل حفظ ملف تعريف الشركة: %(err)s"
+
+#: .\my_app\views.py:1723
+msgid "View Sale Order"
+msgstr "عرض طلبات المبيعات"
+
+#: .\my_app\views.py:1724
+msgid "No products found in this sale order."
+msgstr "لا توجد منتجات لهذا الإرجاع."
+
+#: .\my_app\views.py:1965 .\my_app\views.py:2253
+msgid "Please select an Excel file to upload."
+msgstr "يرجى اختيار ملف إكسل لتحميله."
+
+#: .\my_app\views.py:1970 .\my_app\views.py:2258
+msgid "Please upload a valid Excel file (.xlsx)."
+msgstr "يرجى تحميل ملف Excel صالح (.xlsx)."
+
+#: .\my_app\views.py:2002
+#, python-format
+msgid "Row %(row_num)d: Missing required fields (product_name)"
+msgstr "سطر %(row_num)d: حقل ضروري مفقود (product_name)"
+
+#: .\my_app\views.py:2016
+#, python-format
+msgid ""
+"Row %(row_num)d: Invalid production_date format (use YYYY-MM-DD, YYYY, or "
+"other common formats)"
+msgstr ""
+"سطر %(row_num)d: تاريخ انتاج غير صالح (use YYYY-MM-DD, YYYY, او اي تنسيق "
+"اخر) "
+
+#: .\my_app\views.py:2023
+#, python-format
+msgid "Row %(row_num)d: Invalid purchasing_price"
+msgstr "سطر %(row_num)d: سعر الشراء غير صالح"
+
+#: .\my_app\views.py:2030
+#, python-format
+msgid "Row %(row_num)d: Invalid sale_price"
+msgstr "سطر %(row_num)d: سعر البيع غير صالح"
+
+#: .\my_app\views.py:2041
+#, python-format
+msgid "Row %(row_num)d: Product with ISBN '%(isbn)s' already exists"
+msgstr "سطر %(row_num)d ISBN المنتج '%(isbn)s' موجود مسبقا"
+
+#: .\my_app\views.py:2063 .\my_app\views.py:2352
+#, python-format
+msgid "Row %(row_num)d: %(error)s"
+msgstr "سطر %(row_num)d: %(error)s"
+
+#: .\my_app\views.py:2068 .\my_app\views.py:2357
+msgid ""
+"Import failed due to errors in the Excel file. Please fix the following "
+"issues and try again:"
+msgstr "فشلت عملية , يرجى تصحيح المشكلات التالية ثم المحاولة مرة أخرى:"
+
+#: .\my_app\views.py:2075
+#, python-format
+msgid "Successfully imported %(count)d products."
+msgstr "تم بنجاح استيراد %(count)d منتج."
+
+#: .\my_app\views.py:2080 .\my_app\views.py:2420
+#, python-format
+msgid "Error processing Excel file: %(error)s"
+msgstr "حدث خطأ أثناء معالجة ملف Excel: %(error)s"
+
+#: .\my_app\views.py:2288
+msgid "Row %(row_num)d: Missing required fields (supplier_name, payment_method,product_isbn, product_name, quantity, unit_price)"
+msgstr "السطر %(row_num)d: توجد حقول مطلوبة مفقودة (اسم المورّد، طريقة الدفع، رقم المنتج ISBN، اسم المنتج، الكمية، سعر الوحدة)"
+
+#: .\my_app\views.py:2294
+#, python-format
+msgid ""
+"Row %(row_num)d: Product name '%(pname)s' does not match the name "
+"'%(expected)s' for ISBN '%(isbn)s'"
+msgstr ""
+"السطر %(row_num)d: اسم المنتج '%(pname)s' لا يتطابق مع الاسم '%(expected)s' "
+"للرقم ISBN '%(isbn)s'"
+
+#: .\my_app\views.py:2307
+#, python-format
+msgid "Row %(row_num)d: Invalid quantity or unit_price"
+msgstr "سطر %(row_num)d:الكمية او سعر الشراء غير صالح"
+
+#: .\my_app\views.py:2314
+#, python-format
+msgid "Row %(row_num)d: Product with ISBN '%(isbn)s' not found"
+msgstr "سطر %(row_num)d ISBN المنتج '%(isbn)s'غير موجود "
+
+#: .\my_app\views.py:2322
+#| msgid "Row %(row_num)d: Employee with ID '%(id)s' not found"
+msgid "Row %(row_num)d: Employee with ID '%(id)s' not found"
+msgstr "السطر %(row_num)d: الموظف ذو المعرّف '%(id)s' غير موجود"
+
+#: .\my_app\views.py:2404
+#, python-format
+msgid "Error creating invoice for %(key)s: %(error)s"
+msgstr "حدث خطأ أثناء انشاء الفاتورة %(key)s: %(error)s"
+
+#: .\my_app\views.py:2409
+#, python-format
+msgid ""
+"Successfully imported %(invoices)d purchase invoices with %(items)d items."
+msgstr "تم استيراد %(invoices)d فواتير شراء بنجاح، بإجمالي %(items)d عناصر."
+
+#: .\my_app\views.py:2415
+#, python-format
+msgid "... and %(count)d more errors."
+msgstr "... و %(count)d من الأخطاء."
+
+#: .\my_app\views.py:2604
+msgid "Remaining Quantity"
+msgstr "كمية المتبقية"
+
+#: .\my_app\views.py:2604
+msgid "Money Should Received"
+msgstr "الاموال المستلمة"
+
+#~ msgid "Employee ID"
+#~ msgstr "رمز الموظفون"
+
+#~ msgid "Required (must exist in system)"
+#~ msgstr "مطلوب"
+
+#, python-format
+#~ msgid ""
+#~ "Row %(row_num)d: Invalid expiry_date format (use YYYY-MM-DD, YYYY, or "
+#~ "other common formats)"
+#~ msgstr ""
+#~ "سطر %(row_num)d: تاريخ انتهاء غير صالح (use YYYY-MM-DD, YYYY, او اي تنسيق "
+#~ "اخر) "
+
+#~ msgid "Customer Details"
+#~ msgstr "معلومات العميل"
+
+#~ msgid "None"
+#~ msgstr " "

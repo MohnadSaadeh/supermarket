@@ -1,0 +1,437 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Sales Orders" %}{% endblock %}
+
+{% block stylesheets %} {% endblock stylesheets %}
+
+{% block content %}
+
+{% block page_name2 %}{% trans "Sales Orders" %}{% endblock %}
+
+<!-- content -->
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-md-12">
+        <div class="card shadow-sm border-0 mt-5">
+            <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between py-3">
+                <h2 class="mb-0" style="font-size:2rem; font-weight:600; color:#2d3748;">{% trans "Sales Orders" %}</h2>
+            </div>
+            <div class="card-body">
+                <form action="/add_order_to_sale" method="post" id="add-form" class="mb-4">
+                    {% csrf_token %}
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5 col-lg-4">
+                            <label for="product_name" class="form-label">{% trans "Product Name" %}</label>
+                            <select id="results-box" class="form-select form-select-lg" name="product_name">
+                                <option value="- Select Product -">{% trans "- Select Product -" %}</option>
+                                {% for product in products %}
+                                    <option>{{product.product_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3 col-lg-2">
+                            <label for="quantity" class="form-label">{% trans "Quantity" %}</label>
+                            <input class="form-control form-control-lg" type="number" name="quantity" id="quantity" min="1" placeholder="1">
+                        </div>
+                        <div class="col-md-3 col-lg-2">
+                            <label for="search-input" class="form-label">{% trans "Search" %}</label>
+                            <input id="search-input" class="form-control form-control-lg" type="search" placeholder="{% trans "Search" %}" aria-label="{% trans "Search" %}">
+                        </div>
+                        <div class="col-md-3 col-lg-2">
+                            <label for="isbn-search-input" class="form-label">{% trans "ISBN" %}</label>
+                            <input id="isbn-search-input" class="form-control form-control-lg" type="search" placeholder="{% trans "Type or scan ISBN" %}" aria-label="{% trans "Type or scan ISBN" %}" autocomplete="off">
+                        </div>
+                        <div class="col-md-2 col-lg-2 d-flex align-items-end">
+                            <button class="btn btn-primary btn-lg" type="submit">{% trans "Add" %}</button>
+                        </div>
+                    </div>
+                </form>
+
+                <form action="/submet_sale_order" method="post" class="mt-4">
+                    {% csrf_token %}
+                    <h4 class="mb-3" style="font-weight:500; color:#2d3748;">{% trans "Order Summary" %}</h4>
+                    <div class="row g-3 align-items-center mb-3">
+                        <div class="col-md-6 col-lg-4">
+                            <label for="customer-name-input" class="form-label">{% trans "Customer" %}</label>
+                            <input list="customers-datalist" id="customer-name-input" class="form-control" placeholder="{% trans "Select or type customer" %}" autocomplete="off">
+                            <datalist id="customers-datalist">
+                                {% for c in customers %}
+                                    <option value="{{ c.name|escapejs }}"></option>
+                                {% endfor %}
+                            </datalist>
+                            <input type="hidden" name="customer_id" id="customer-id-hidden" value="">
+                        </div>
+                    </div>
+                    <div class="row g-3 align-items-center mb-3">
+                        <div class="col-auto">
+                            <label class="form-label mb-0">{% trans "Payment Method" %}</label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="radio" id="cash" name="invoice_pay_method" value="cash" checked>
+                            <label for="cash" class="me-2">{% trans "Cash" %}</label>
+                            <input type="radio" id="debts" name="invoice_pay_method" value="debts">
+                            <label for="debts">{% trans "Debts" %}</label>
+                        </div>
+                    </div>
+                    <div class="row g-3 align-items-center mb-3">
+                        <div class="col-md-6 col-lg-4">
+                            <label for="currency-select" class="form-label">{% trans "Currency" %}</label>
+                            <select id="currency-select" class="form-select" name="currency_id" required>
+                                <option value="">{% trans "- Select Currency -" %}</option>
+                                {% for currency in currencies %}
+                                    <option value="{{ currency.id }}">{{ currency.code }} - {{ currency.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="ps-3">{% trans "ID" %}</th>
+                                    <th class="ps-3">{% trans "Product" %}</th>
+                                    <th>{% trans "Quantity" %}</th>
+                                    <th class="ps-3">{% trans "Sale Price" %}</th>
+                                    <th class="ps-3">{% trans "Total Price" %}</th>
+                                    <th class="ps-3">{% trans "Action" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in sale_order %}
+                                <tr data-product-id="{{order.product_id}}" data-total-price="{{order.total_price}}">
+                                    <td class="ps-3">{{order.product_id}}</td>
+                                    <td class="ps-3">{{order.product_name}}</td>
+                                    <td>{{order.quantity}}</td>
+                                    <td class="ps-3">{{order.sale_price}}</td>
+                                    <td class="ps-3">{{order.total_price}}</td>
+                                    <td class="ps-3">
+                                        <button type="button" class="btn btn-sm btn-danger delete-sale-item" data-product-id="{{order.product_id}}">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                <tr class="table-secondary fw-bold">
+                                    <td colspan="4" class="text-end">{% trans "Grand Total" %}</td>
+                                    <td class="ps-3">{{ grand_total }}</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary btn-lg">{% trans "Submit order" %}</button>
+                        <a href="/clear_sales_list" class="btn btn-outline-secondary btn-lg">{% trans "Clear order" %}</a>
+                    </div>
+                    {% if messages %}
+                        <ul class="messages mt-3">    
+                            {% for message in messages %}    
+                                {% if message.extra_tags == 'sold_product' %}
+                                    <p class="{% if message.tags %}{{ message.tags }}{% else %}success{% endif %}">{{ message }}</p>    
+                                {% else %}
+                                    <p class="{% if message.tags %}{{ message.tags }}{% else %}success{% endif %}">{{ message }}</p> 
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-5 shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h4 class="mb-0" style="font-weight:600; color:#2d3748;">{% trans "Recent Sales Orders" %}</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>{% trans "Order No." %}</th>
+                                <th>{% trans "Added by" %}</th>
+                                <th>{% trans "Added at" %}</th>
+                                <th>{% trans "Action" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td><span class="fw-bold">{{order.id}}</span></td>
+                                <td>{{order.employee.first_name}} {{order.employee.last_name}}</td>
+                                <td>{{order.created_at}}</td>
+                                <td>
+                                    <a href="/view_sale_order/{{order.id}}" class="btn btn-outline-primary btn-sm me-1">{% trans "View" %}</a>
+                                    <a href="{% url 'sale_return_create' order.id %}" class="btn btn-outline-danger btn-sm">{% trans "Return" %}</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <!-- pagination for orders -->
+                {% if orders_paginator.num_pages > 1 %}
+                <nav aria-label="Orders pagination">
+                    <ul class="pagination justify-content-center mt-3">
+                        {% if orders.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?orders_page={{ orders.previous_page_number }}" aria-label="Previous">&laquo;</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                        {% endif %}
+                        {% for num in orders.paginator.page_range %}
+                            {% if orders.number == num %}
+                                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                            {% else %}
+                                <li class="page-item"><a class="page-link" href="?orders_page={{ num }}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                        {% if orders.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?orders_page={{ orders.next_page_number }}" aria-label="Next">&raquo;</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<script>
+// Handle delete sale item
+document.addEventListener('DOMContentLoaded', function(){
+  const tbody = document.querySelector('table.table tbody');
+  if(!tbody) return;
+  
+  tbody.addEventListener('click', function(e){
+    const deleteBtn = e.target.closest('.delete-sale-item');
+    if(!deleteBtn) return;
+    
+    e.preventDefault();
+    const productId = deleteBtn.dataset.productId;
+    
+    if(!productId){
+      alert('Error: product_id not found');
+      return;
+    }
+    
+    // Send AJAX DELETE request
+    fetch('/delete-product-from-sale', {
+      method: 'POST',
+      headers: {
+        'X-CSRFToken': getCookie('csrftoken'),
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: new URLSearchParams({'product_id': productId})
+    })
+    .then(r => r.json())
+    .then(data => {
+      if(data.status === 'ok'){
+        // Rebuild cart table
+        if(Array.isArray(data.items)){
+          let html = '';
+          data.items.forEach(item => {
+            html += `
+              <tr data-product-id="${item.product_id}" data-total-price="${item.total_price}">
+                <td class="ps-3">${item.product_id}</td>
+                <td class="ps-3">${item.product_name}</td>
+                <td>${item.quantity}</td>
+                <td class="ps-3">${item.sale_price}</td>
+                <td class="ps-3">${item.total_price}</td>
+                <td class="ps-3">
+                  <button type="button" class="btn btn-sm btn-danger delete-sale-item" data-product-id="${item.product_id}">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>`;
+          });
+          html += `<tr class="table-secondary fw-bold">
+                    <td colspan="4" class="text-end">{% trans "Grand Total" %}</td>
+                    <td class="ps-3">${data.grand_total}</td>
+                    <td></td>
+                  </tr>`;
+          tbody.innerHTML = html;
+        }
+      } else {
+        alert(data.message || 'Error deleting product');
+      }
+    })
+    .catch(err => {
+      alert('Error: ' + err);
+    });
+  });
+});
+</script>
+<script>
+// Prevent form submission on Enter for search inputs
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search-input');
+    const isbnInput = document.getElementById('isbn-search-input');
+    
+    if (searchInput) {
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+    }
+    
+    if (isbnInput) {
+        isbnInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+    }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var isbnInput = document.getElementById('isbn-search-input');
+    if (isbnInput) {
+        isbnInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                var isbn = isbnInput.value.trim();
+                if (!isbn) return;
+                fetch('/add_product_to_sale_cart_by_isbn', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({ isbn })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        // Update sale list table dynamically
+                        const tbody = document.querySelector('table.table tbody');
+                        if (tbody && Array.isArray(data.items)) {
+                            // Clear existing rows
+                            tbody.innerHTML = '';
+                            data.items.forEach(item => {
+                                tbody.innerHTML += `
+                                    <tr>
+                                        <td class="ps-3">${item.product_id}</td>
+                                        <td class="ps-3">${item.product_name}</td>
+                                        <td>${item.quantity}</td>
+                                        <td class="ps-3">${item.sale_price}</td>
+                                        <td class="ps-3">${item.total_price}</td>
+                                        <td class="ps-3">
+                                          <button type="button" class="btn btn-sm btn-danger delete-sale-item" data-product-id="${item.product_id}">
+                                            <i class="fas fa-trash"></i>
+                                          </button>
+                                        </td>
+                                    </tr>
+                                `;
+                            });
+                            // Always render the Grand Total row at the end
+                            tbody.innerHTML += `
+                                <tr class="table-secondary fw-bold">
+                                    <td colspan="4" class="text-end">Grand Total</td>
+                                    <td class="ps-3">${data.grand_total}</td>
+                                    <td></td>
+                                </tr>
+                            `;
+                        }
+                        // Update grand total
+                        const grandTotalCell = document.querySelector('tr.table-secondary td.ps-3');
+                        if (grandTotalCell) grandTotalCell.textContent = data.grand_total;
+                        isbnInput.value = '';
+                    } else {
+                        alert(data.message || "Product not found");
+                    }
+                })
+                .catch(error => {
+                    alert("Error adding product: " + error);
+                });
+            }
+        });
+    }
+});
+// customers list and add-form interception
+document.addEventListener('DOMContentLoaded', function() {
+    // build customers JS lookup
+    const customersList = [
+        {% for c in customers %}
+            { id: {{ c.id }}, name: "{{ c.name|escapejs }}" }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const customerNameInput = document.getElementById('customer-name-input');
+    const customerIdHidden = document.getElementById('customer-id-hidden');
+    if (customerNameInput && customerIdHidden) {
+        customerNameInput.addEventListener('input', function(e) {
+            const val = e.target.value;
+            const match = customersList.find(c => c.name === val);
+            customerIdHidden.value = match ? match.id : '';
+        });
+    }
+
+    const addForm = document.getElementById('add-form');
+    if (addForm) {
+        addForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const productName = document.querySelector('#results-box').value;
+            const quantity = document.getElementById('quantity').value || 1;
+            if (!productName) return;
+            fetch('/add_order_to_sale', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken'),
+                },
+                body: JSON.stringify({ product_name: productName, quantity: quantity })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'ok') {
+                    const tbody = document.querySelector('table.table tbody');
+                    if (tbody && Array.isArray(data.items)) {
+                        tbody.innerHTML = `\n                                <tr>\n                                    <th class="ps-3">ID</th>\n                                    <th class="ps-3">Product</th>\n                                    <th>Quantity</th>\n                                    <th class="ps-3">Sale Price</th>\n                                    <th class="ps-3">Total Price</th>\n                                </tr>\n                            `;
+                        data.items.forEach(item => {
+                            tbody.innerHTML += `\n                                <tr>\n                                    <td class="ps-3">${item.product_id}</td>\n                                    <td class="ps-3">${item.product_name}</td>\n                                    <td>${item.quantity}</td>\n                                    <td class="ps-3">${item.sale_price}</td>\n                                    <td class="ps-3">${item.total_price}</td>\n                                    <td class="ps-3">\n                                      <button type="button" class="btn btn-sm btn-danger delete-sale-item" data-product-id="${item.product_id}">\n                                        <i class="fas fa-trash"></i>\n                                      </button>\n                                    </td>\n                                </tr>\n                            `;
+                        });
+                        tbody.innerHTML += `\n                            <tr class="table-secondary fw-bold">\n                                <td colspan="4" class="text-end">Grand Total</td>\n                                <td class="ps-3">${data.grand_total}</td>\n                                <td></td>\n                            </tr>\n                        `;
+                    }
+                } else {
+                    alert(data.message || "Failed to add product");
+                }
+            })
+            .catch(err => {
+                alert('Error: ' + err);
+            });
+        });
+    }
+});
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+{% endblock javascripts %}
+
+
+
+
+
+
